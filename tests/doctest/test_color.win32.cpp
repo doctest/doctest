@@ -1,8 +1,7 @@
+#define DOCTEST_CONFIG_COLORS_WINDOWS
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include <doctest/doctest.h>
 #include <utils/callback.h>
-
-#if defined(DOCTEST_CONFIG_COLORS_WINDOWS)
 
 namespace {
 
@@ -142,5 +141,3 @@ TEST_CASE_FIXTURE(callbacks, "Colorizing a stream") {
     });
     // clang-format on
 }
-
-#endif // defined(DOCTEST_CONFIG_COLORS_WINDOWS)

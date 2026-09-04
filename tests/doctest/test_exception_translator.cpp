@@ -1,9 +1,3 @@
-// Our CI/CD helpfully runs this test with -fno-exceptions,
-// which obviously means we can't test exception translation!
-// -fno-exceptions is annoying to detect, but thankfully
-// our runner also sets DOCTEST_CONFIG_NO_EXCEPTIONS_BUT_WITH_ALL_ASSERTS
-#if !defined(DOCTEST_CONFIG_NO_EXCEPTIONS_BUT_WITH_ALL_ASSERTS)
-
 #include <doctest/doctest.h>
 #include <type_traits>
 
@@ -35,14 +29,9 @@ inline doctest::String with_ambient_exception(Ex e, Fn f) {
     } catch (...) { return f(); }
 }
 
-inline bool should_skip() noexcept {
-    // TODO: For some reason ubuntu-22.04, gcc-6 fails these tests
-    return (DOCTEST_GCC >= DOCTEST_COMPILER(6, 0, 0)) && (DOCTEST_GCC < DOCTEST_COMPILER(7, 0, 0));
-}
-
 } // namespace
 
-TEST_CASE("Translating custom exceptions" * doctest::skip(should_skip())) {
+TEST_CASE("Translating custom exceptions") {
     SUBCASE("Throwing exception1") {
         auto result = with_ambient_exception(exception1{}, [] {
             auto result_ = doctest::String();
@@ -79,5 +68,3 @@ TEST_CASE("Translating custom exceptions" * doctest::skip(should_skip())) {
         CHECK(result == "exception3");
     }
 }
-
-#endif // !defined(DOCTEST_CONFIG_NO_EXCEPTIONS_BUT_WITH_ALL_ASSERTS)

@@ -1,19 +1,12 @@
 #include <doctest/doctest.h>
-
-#if defined(DOCTEST_PLATFORM_WINDOWS)
 #include <doctest/parts/private/ext/windows.h>
 
-#elif defined(DOCTEST_PLATFORM_LINUX)
-#include <csignal>
-
-#else
-#error No test implemented for this platform!
-#endif
-
 namespace debugger {
+
 bool signal_caught = false;
 
-#if defined(DOCTEST_PLATFORM_WINDOWS)
+void *handle = nullptr;
+
 extern "C" inline LONG WINAPI veh(PEXCEPTION_POINTERS info) {
     if (info->ExceptionRecord->ExceptionCode == EXCEPTION_BREAKPOINT) {
         signal_caught = true;
@@ -30,45 +23,18 @@ extern "C" inline LONG WINAPI veh(PEXCEPTION_POINTERS info) {
 
     return EXCEPTION_CONTINUE_SEARCH;
 }
-void *handle = nullptr;
-#endif
 
 inline void setup() {
     signal_caught = false;
-#if defined(DOCTEST_PLATFORM_WINDOWS)
     REQUIRE(handle == nullptr);
     handle = AddVectoredExceptionHandler(1, veh);
-
-#elif defined(DOCTEST_PLATFORM_LINUX)
-    DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH("-Wdisabled-macro-expansion") /* sa_handler is a self-referential macro */
-    struct sigaction sa = {};
-    sa.sa_handler = [](int) { signal_caught = true; };
-    sigemptyset(&sa.sa_mask);
-    sa.sa_flags = 0;
-    sigaction(SIGTRAP, &sa, nullptr);
-    DOCTEST_CLANG_SUPPRESS_WARNING_POP
-#endif
 }
 
 inline void cleanup() {
-#if defined(DOCTEST_PLATFORM_WINDOWS)
     if (handle != nullptr) {
         RemoveVectoredExceptionHandler(handle);
         handle = nullptr;
     }
-#elif defined(DOCTEST_PLATFORM_LINUX)
-#if DOCTEST_CLANG >= DOCTEST_COMPILER(5, 0, 0)
-    DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH(
-        "-Wzero-as-null-pointer-constant"
-    ) /* SIG_DFL=0, but is the correct way to de-register a handler */
-#endif
-
-    static_cast<void>(signal(SIGTRAP, SIG_DFL));
-
-#if DOCTEST_CLANG >= DOCTEST_COMPILER(5, 0, 0)
-    DOCTEST_CLANG_SUPPRESS_WARNING_POP
-#endif
-#endif
 }
 
 } // namespace debugger
