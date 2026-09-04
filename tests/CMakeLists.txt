@@ -92,68 +92,43 @@ if(CMAKE_CXX_FLAGS MATCHES "DOCTEST_CONFIG_NO_EXCEPTIONS_BUT_WITH_ALL_ASSERTS")
 endif()
 
 doctest_add_unit_test(
-    SOURCE doctest/assert/test_expression.cpp
+    SOURCE test.assert_type.cpp
     WITH_MAIN
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/assert/test_message.cpp
-    WITH_MAIN
+    SOURCE test.color.ansi.cpp
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/assert/test_type.cpp
-    WITH_MAIN
+    SOURCE test.color.none.cpp
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/decorators/test_focus.cpp
-    WITH_MAIN
-)
-
-doctest_add_unit_test(
-    SOURCE doctest/matchers/test_approx.cpp
-    WITH_MAIN
-)
-
-doctest_add_unit_test(
-    SOURCE doctest/matchers/test_contains.cpp
-    WITH_MAIN
-)
-
-doctest_add_unit_test(
-    SOURCE doctest/matchers/test_is_nan.cpp
-    WITH_MAIN
-)
-
-doctest_add_unit_test(
-    SOURCE doctest/test_color.ansi.cpp
-)
-
-doctest_add_unit_test(
-    SOURCE doctest/test_color.none.cpp
-)
-
-doctest_add_unit_test(
-    SOURCE doctest/test_color.win32.cpp
+    SOURCE test.color.win32.cpp
     IF [[ CMAKE_SYSTEM_NAME MATCHES "Windows" ]]
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/test_debugger.linux.cpp
+    SOURCE test.debugger.linux.cpp
     WITH_MAIN
     IF     [[ CMAKE_SYSTEM_NAME MATCHES "Linux" ]]
     EXCEPT [[ CMAKE_SYSTEM_NAME MATCHES "Darwin" ]]
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/test_debugger.win32.cpp
+    SOURCE test.debugger.win32.cpp
     WITH_MAIN
     IF [[ CMAKE_SYSTEM_NAME MATCHES "Windows" ]]
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/test_exception_translator.cpp
+    SOURCE test.decorators.focus.cpp
+    WITH_MAIN
+)
+
+doctest_add_unit_test(
+    SOURCE test.exception_translator.cpp
     WITH_MAIN
     EXCEPT [[
         FNOEXCEPT OR (
@@ -164,33 +139,58 @@ doctest_add_unit_test(
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/test_filters.cpp
+    SOURCE test.expression_decomposer.cpp
     WITH_MAIN
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/test_path.cpp
+    SOURCE test.filters.cpp
     WITH_MAIN
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/test_platform.cpp
+    SOURCE test.matchers.approx.cpp
+    WITH_MAIN
+)
+
+doctest_add_unit_test(
+    SOURCE test.matchers.contains.cpp
+    WITH_MAIN
+)
+
+doctest_add_unit_test(
+    SOURCE test.matchers.is_nan.cpp
+    WITH_MAIN
+)
+
+doctest_add_unit_test(
+    SOURCE test.message_builder.cpp
+    WITH_MAIN
+)
+
+doctest_add_unit_test(
+    SOURCE test.path.cpp
+    WITH_MAIN
+)
+
+doctest_add_unit_test(
+    SOURCE test.platform.cpp
     WITH_MAIN
     DEFINES CMAKE_SYSTEM_NAME="${CMAKE_SYSTEM_NAME}"
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/test_string.cpp
+    SOURCE test.string.cpp
     WITH_MAIN
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/test_traversal.cpp
+    SOURCE test.traversal.cpp
     WITH_MAIN
 )
 
 doctest_add_unit_test(
-    SOURCE doctest/test_xml.cpp
+    SOURCE test.xml.cpp
     WITH_MAIN
 )
 
