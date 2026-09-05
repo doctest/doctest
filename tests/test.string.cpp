@@ -492,7 +492,7 @@ TEST_SUITE("Type stringification") {
     using namespace doctest;
 
     // clang-format off
-    TEST_CASE("Fundamental types") {
+    TEST_CASE("Fundamental types" * doctest::skip(!IS_COVERAGE)) {
         CHECK(toString<void          >() == doctest::String("void"));
         CHECK(toString<bool          >() == doctest::String("bool"));
         CHECK(toString<std::nullptr_t>() == doctest::String("std::nullptr_t"));
@@ -517,14 +517,14 @@ TEST_SUITE("Type stringification") {
         CHECK(toString<long double>() == doctest::String("long double"));
     }
 
-    TEST_CASE("Doctest internal types") {
+    TEST_CASE("Doctest internal types" * doctest::skip(!IS_COVERAGE)) {
         CHECK(toString<doctest::String      >() == doctest::String("String"));
         CHECK(toString<doctest::Approx      >() == doctest::String("Approx"));
         CHECK(toString<doctest::Contains    >() == doctest::String("Contains"));
         CHECK(toString<doctest::IsNaN<float>>() == doctest::String("IsNaN<float>"));
     }
 
-    TEST_CASE("Custom types") {
+    TEST_CASE("Custom types" * doctest::skip(!IS_COVERAGE)) {
         CHECK(toString<X           >() == doctest::String("{anonymous}::X"));
         CHECK(toString<Y           >() == doctest::String("{anonymous}::Y"));
         CHECK(toString<Z           >() == doctest::String("{anonymous}::Z"));

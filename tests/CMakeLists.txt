@@ -35,6 +35,7 @@ function(doctest_add_unit_test)
     add_executable(${EXE_NAME} ${ARG_SOURCES})
     target_link_libraries(${EXE_NAME} common)
     target_link_libraries(${EXE_NAME} Threads::Threads)
+    add_test(NAME "${ARG_TEST_NAME}" COMMAND ${EXE_NAME})
 
     if(ARG_WITH_MAIN)
         target_link_libraries(${EXE_NAME} doctest_with_main)
@@ -42,21 +43,13 @@ function(doctest_add_unit_test)
         target_link_libraries(${EXE_NAME} doctest)
     endif()
 
-    set(TEST_ARGS)
-    if(NOT DOCTEST_INTERNAL_COVERAGE)
-        # Stringification is mostly compiler-specific, so these are excluded for now
-        set(TEST_ARGS
-            "-tce=Stringification*"
-            "-tse=Stringification*,Type stringification*,Value stringification*")
-    endif()
-    add_test(NAME "${ARG_TEST_NAME}" COMMAND ${EXE_NAME} ${TEST_ARGS})
-
     macro(add_compiler_flags)
         foreach(flag ${ARGV})
             target_compile_options(${EXE_NAME} PRIVATE ${flag})
         endforeach()
     endmacro()
 
+    add_compiler_flags(-DIS_COVERAGE=$<BOOL:${DOCTEST_INTERNAL_COVERAGE}>)
     foreach(DEFINE ${ARG_DEFINES})
         add_compiler_flags(-D${DEFINE})
     endforeach()
