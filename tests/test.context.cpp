@@ -145,7 +145,7 @@ TEST_SUITE("Test ordering comparators") {
     using doctest::detail::TestCase;
     using doctest::detail::TestSuite;
 
-    /** @private Parametrized test case */
+    /** @brief Parametrized test case */
     struct test_case {
         /** @brief Left-size of the comparison */
         std::shared_ptr<TestCase> lhs;

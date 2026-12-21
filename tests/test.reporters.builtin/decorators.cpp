@@ -6,7 +6,7 @@
 #include <chrono>
 using namespace utils;
 
-/** @private Wrapper around TEST_CASE which auto-instantiates it with a passing and failing subcase */
+/** @brief Wrapper around TEST_CASE which auto-instantiates it with a passing and failing subcase */
 #define AUTO_TEST_CASE(...)                                                                                            \
     TEST_CASE(__VA_ARGS__) {                                                                                           \
         auto passes = GENERATE(true, false);                                                                           \

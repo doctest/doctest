@@ -5,6 +5,7 @@
 
 static auto was_test_run = false;
 
+DOCTEST_CLANG_SUPPRESS_WARNING_PUSH("-Wunused-template")
 TEST_CASE("Test are not registered when compiled under DOCTEST_CONFIG_DISABLE") {
     was_test_run = true;
 }
@@ -15,11 +16,13 @@ TEST_CASE_TEMPLATE(
     auto value = T{};
     use(value).invalid;
 }
+DOCTEST_CLANG_SUPPRESS_WARNING_POP
 
 int main(int argc, char **argv) {
     doctest::Context ctx{argc, argv};
     ctx.run();
     assert(was_test_run == false);
+    static_cast<void>(was_test_run);
 
     // Assertions are a no-op
     WARN(false);

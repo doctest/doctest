@@ -20,15 +20,15 @@ static const auto args = arg_list{
 /** @brief Reporter which only emits the test-case name */
 class reporter final : public doctest::IReporter {
 private:
-    /** @private Output stream */
+    /** @brief Output stream */
     std::ostream &_out;
 
 public:
-    /** @private Constructor */
+    /** @brief Constructor */
     inline reporter(const doctest::ContextOptions &opts)
         : _out(*opts.cout) {}
 
-    // /** @private Stubs */
+    /* Stubs */
     inline void report_query(const doctest::QueryData &) override {}
     inline void test_run_start() override {}
     inline void test_run_end(const doctest::TestRunStats &) override {}
@@ -41,7 +41,7 @@ public:
     inline void log_message(const doctest::MessageData &) override {}
     inline void test_case_skipped(const doctest::TestCaseData &) override {}
 
-    /** @private Emit the file/test-suite/test-case name */
+    /** @brief Emit the file/test-suite/test-case name */
     inline void test_case_start(const doctest::TestCaseData &data) override {
         // clang-format off
         _out << "{ "
@@ -67,7 +67,6 @@ static inline std::string sort_lines(std::string input) {
 namespace utils {
 namespace reporters {
 namespace custom {
-/** @private  */
 static const auto compact = utils::reporter{
     "custom.compact",
     "<no-extension>",

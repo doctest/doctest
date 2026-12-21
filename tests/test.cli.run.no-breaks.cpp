@@ -1,6 +1,6 @@
 #define DOCTEST_IS_DEBUGGER_ACTIVE is_subprocess
 namespace {
-/** @copydoc utils::subprocess::is_subprocess */
+/** @brief Alias to @ref utils::subprocess::is_subprocess */
 extern bool is_subprocess();
 } // namespace
 
@@ -18,7 +18,7 @@ using namespace utils;
 
 namespace {
 
-/** @copydoc utils::subprocess::is_subprocess */
+/** @brief Alias to @ref utils::subprocess::is_subprocess */
 inline bool is_subprocess() {
     return subprocess::is_subprocess();
 }

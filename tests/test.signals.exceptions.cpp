@@ -10,7 +10,7 @@ namespace {
 
 /** @brief User-specified exception */
 class exception final : public std::exception {
-    /** @copydoc std::exception::what */
+    /** @return the literal @c "exception"  */
     inline const char *what() const noexcept override {
         return "exception";
     }
