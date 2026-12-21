@@ -3,7 +3,7 @@
 #include <cassert>
 #include <csignal>
 
-DOCTEST_SUPPRESS_PRIVATE_WARNINGS_POP
+DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
 
 namespace utils {
 namespace debugger {
