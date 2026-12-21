@@ -92,5 +92,4 @@ TEST_SUITE("Test suites can be enumerated via --list-test-suites / -lts") {
             [doctest] test suites with unskipped test cases passing the current filters: 1
         )"));
     }
-
 }

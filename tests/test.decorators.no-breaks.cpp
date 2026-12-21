@@ -101,7 +101,6 @@ TEST_SUITE("[subprocess] Undecorated test suite" * subprocess::only()) {
         CHECK(true);
         MESSAGE("triggered := ", triggered);
         debugger::detach();
-
     }
 
     TEST_CASE("[subprocess] Decorated test case with no failures" * doctest::no_breaks()) {

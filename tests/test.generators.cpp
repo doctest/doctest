@@ -89,5 +89,4 @@ TEST_SUITE("Plain test cases with multiple generators") {
             [doctest] Status: SUCCESS!
         )"));
     }
-
 }

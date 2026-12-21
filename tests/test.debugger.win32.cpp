@@ -3,7 +3,6 @@
 #include <utils/debugger.h>
 using namespace debugger;
 
-
 TEST_CASE("Manually triggering the debugger") {
     // Unfortunately, we cannot test doctest::detail::isDebuggerActive with this strategy
     auto signal_caught = false;

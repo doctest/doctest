@@ -227,5 +227,4 @@ TEST_SUITE("Test cases can be excluded with --test-case-exclude / -tce") {
             [doctest] Status: SUCCESS!
         )"));
     }
-
 }

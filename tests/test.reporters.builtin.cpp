@@ -333,8 +333,7 @@ TEST_SUITE("Logging") {
         CHECK(result.exit_code != 0);
         CHECK(result.err == "");
         CHECK(
-            result.out ==
-            utils::fixture(filesystem::join({fixtures, "logging", reporter.filename()}), replacements())
+            result.out == utils::fixture(filesystem::join({fixtures, "logging", reporter.filename()}), replacements())
         );
     }
 }

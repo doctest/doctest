@@ -95,7 +95,6 @@ TEST_SUITE("Test case ranges can be executed via --first / -f and --last / -l") 
             ===============================================================================
             [doctest] unskipped test cases passing the current filters: 4
         )"));
-
     }
 
     TEST_CASE("With --first=4 and --last=3") {

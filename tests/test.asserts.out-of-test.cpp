@@ -106,7 +106,7 @@ TEST_SUITE("Handler = nullptr") {
     TEST_CASE("Passing WARN/CHECK/REQUIRE") {
         auto exe = executable::current();
         auto action = GENERATE("warn", "check", "require");
-        auto result = exe.run({ handler, action, "true" });
+        auto result = exe.run({handler, action, "true"});
 
         CHECK(result.exit_code == 0);
         CHECK(result.err == "");
@@ -118,7 +118,7 @@ TEST_SUITE("Handler = nullptr") {
 
     TEST_CASE("Failing WARN") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "warn", "false" });
+        auto result = exe.run({handler, "warn", "false"});
 
         CHECK(result.exit_code != 0);
         CHECK(result.err == "");
@@ -129,7 +129,7 @@ TEST_SUITE("Handler = nullptr") {
 
     TEST_CASE("Failing CHECK") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "check", "false" });
+        auto result = exe.run({handler, "check", "false"});
 
         CHECK(result.exit_code != 0);
         CHECK(result.err == "");
@@ -140,7 +140,7 @@ TEST_SUITE("Handler = nullptr") {
 
     TEST_CASE("Failing REQUIRE") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "require", "false" });
+        auto result = exe.run({handler, "require", "false"});
 
         CHECK(result.exit_code != 0);
         CHECK(result.err == "");
@@ -156,7 +156,7 @@ TEST_SUITE("Handler = no_op") {
     TEST_CASE("Passing WARN/CHECK/REQUIRE") {
         auto exe = executable::current();
         auto action = GENERATE("warn", "check", "require");
-        auto result = exe.run({ handler, action, "true" });
+        auto result = exe.run({handler, action, "true"});
 
         CHECK(result.exit_code == 0);
         CHECK(result.err == "");
@@ -168,7 +168,7 @@ TEST_SUITE("Handler = no_op") {
 
     TEST_CASE("Failing WARN") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "warn", "false" });
+        auto result = exe.run({handler, "warn", "false"});
 
         CHECK(result.exit_code == 0);
         CHECK(result.err == "");
@@ -180,7 +180,7 @@ TEST_SUITE("Handler = no_op") {
 
     TEST_CASE("Failing CHECK") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "check", "false" });
+        auto result = exe.run({handler, "check", "false"});
 
         CHECK(result.exit_code == 0);
         CHECK(result.err == "");
@@ -192,7 +192,7 @@ TEST_SUITE("Handler = no_op") {
 
     TEST_CASE("Failing REQUIRE") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "require", "false" });
+        auto result = exe.run({handler, "require", "false"});
 
         CHECK(result.exit_code != 0);
         CHECK(result.err == "");
@@ -209,7 +209,7 @@ TEST_SUITE("Handler = log_and_continue") {
     TEST_CASE("Passing WARN/CHECK/REQUIRE") {
         auto exe = executable::current();
         auto action = GENERATE("warn", "check", "require");
-        auto result = exe.run({ handler, action, "true" });
+        auto result = exe.run({handler, action, "true"});
 
         CHECK(result.exit_code == 0);
         CHECK(result.err == "");
@@ -221,7 +221,7 @@ TEST_SUITE("Handler = log_and_continue") {
 
     TEST_CASE("Failing WARN") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "warn", "false" });
+        auto result = exe.run({handler, "warn", "false"});
 
         CHECK(result.exit_code == 0);
         CHECK(result.err == "");
@@ -234,7 +234,7 @@ TEST_SUITE("Handler = log_and_continue") {
 
     TEST_CASE("Failing CHECK") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "check", "false" });
+        auto result = exe.run({handler, "check", "false"});
 
         CHECK(result.exit_code == 0);
         CHECK(result.err == "");
@@ -247,7 +247,7 @@ TEST_SUITE("Handler = log_and_continue") {
 
     TEST_CASE("Failing REQUIRE") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "require", "false" });
+        auto result = exe.run({handler, "require", "false"});
 
         CHECK(result.exit_code != 0);
         CHECK(result.err == "");
@@ -265,7 +265,7 @@ TEST_SUITE("Handler = log_and_exit") {
     TEST_CASE("Passing WARN/CHECK/REQUIRE") {
         auto exe = executable::current();
         auto action = GENERATE("warn", "check", "require");
-        auto result = exe.run({ handler, action, "true" });
+        auto result = exe.run({handler, action, "true"});
 
         CHECK(result.exit_code == 0);
         CHECK(result.err == "");
@@ -277,7 +277,7 @@ TEST_SUITE("Handler = log_and_exit") {
 
     TEST_CASE("Failing WARN") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "warn", "false" });
+        auto result = exe.run({handler, "warn", "false"});
 
         CHECK(result.exit_code != 0);
         CHECK(result.err == "");
@@ -289,7 +289,7 @@ TEST_SUITE("Handler = log_and_exit") {
 
     TEST_CASE("Failing CHECK") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "check", "false" });
+        auto result = exe.run({handler, "check", "false"});
 
         CHECK(result.exit_code != 0);
         CHECK(result.err == "");
@@ -301,7 +301,7 @@ TEST_SUITE("Handler = log_and_exit") {
 
     TEST_CASE("Failing REQUIRE") {
         auto exe = executable::current();
-        auto result = exe.run({ handler, "require", "false" });
+        auto result = exe.run({handler, "require", "false"});
 
         CHECK(result.exit_code != 0);
         CHECK(result.err == "");

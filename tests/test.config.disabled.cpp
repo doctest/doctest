@@ -9,8 +9,10 @@ TEST_CASE("Test are not registered when compiled under DOCTEST_CONFIG_DISABLE") 
     was_test_run = true;
 }
 
-TEST_CASE_TEMPLATE("Test templates are not instantiated when compiled under DOCTEST_CONFIG_DISABLE", T, int, float, char) {
-    auto value = T { };
+TEST_CASE_TEMPLATE(
+    "Test templates are not instantiated when compiled under DOCTEST_CONFIG_DISABLE", T, int, float, char
+) {
+    auto value = T{};
     use(value).invalid;
 }
 
@@ -33,9 +35,7 @@ int main(int argc, char **argv) {
     }
 
     // Exception assertions are similarly not evaluated
-    {
-        CHECK_NOTHROW(throw std::runtime_error("boom"));
-    }
+    { CHECK_NOTHROW(throw std::runtime_error("boom")); }
 
     // Public API functions are no-ops
     {
@@ -47,7 +47,7 @@ int main(int argc, char **argv) {
             // These are all void-returning functions,
             // so their lack-of-behaviour is inherently untestable
             // Mostly, we're just interested that they don't assert
-            ctx.applyCommandLine(1u, std::vector<const char *> { "--abort-after=123" }.data());
+            ctx.applyCommandLine(1u, std::vector<const char *>{"--abort-after=123"}.data());
             ctx.addFilter("test-case", "[ignored]");
             ctx.clearFilters();
             ctx.setOption("exit", true);
@@ -66,14 +66,10 @@ int main(int argc, char **argv) {
         }
 
         // doctest::registerExceptionTranslator<T>
-        {
-            assert(doctest::registerExceptionTranslator<int>(nullptr) == 0);
-        }
+        { assert(doctest::registerExceptionTranslator<int>(nullptr) == 0); }
 
         // doctest::registerReporter
-        {
-            assert(doctest::registerReporter("example", 0, nullptr) == 0);
-        }
+        { assert(doctest::registerReporter("example", 0, nullptr) == 0); }
 
         // doctest::IReporter
         {
