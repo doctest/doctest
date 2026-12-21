@@ -18,7 +18,7 @@ target_sources(
 if(WIN32)
     target_sources(
         common PRIVATE
-        utils/debugger.windows.cpp
+        utils/debugger.win32.cpp
         utils/env.windows.cpp
     )
 elseif(LINUX)

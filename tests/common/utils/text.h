@@ -38,7 +38,9 @@ std::string dedent(const std::string &text) noexcept;
 
 inline std::string replace(const std::string &text, const std::vector<std::pair<std::string, std::string>> &terms) {
     auto result = text;
-    for (auto &[anchor, value]: terms) {
+    for (auto &term: terms) {
+        auto &anchor = term.first;
+        auto &value = term.second;
         for (auto pos = result.find(anchor); pos != std::string::npos; pos = result.find(anchor)) {
             result.replace(pos, anchor.size(), value);
         }

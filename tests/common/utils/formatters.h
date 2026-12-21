@@ -151,10 +151,10 @@ private:
 namespace formatters {
 
 /** @brief Compact formatter */
-static inline const auto compact = formatter("", ", ", "", false);
+static const auto compact = formatter("", ", ", "", false);
 
 /** @brief Pretty formatter */
-static inline const auto pretty = formatter("  ", ",", "\n", true);
+static const auto pretty = formatter("  ", ",", "\n", true);
 
 } // namespace formatters
 

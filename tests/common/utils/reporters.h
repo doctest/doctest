@@ -49,21 +49,21 @@ namespace reporters {
 namespace console {
 
 /** @brief Standard console output */
-static inline const auto plain = reporter{
+static const auto plain = reporter{
     "console.plain",
     ".txt",
     {"--reporters=console"},
 };
 
 /** @brief Minimal console output */
-static inline const auto minimal = reporter{
+static const auto minimal = reporter{
     "console.minimal",
     ".txt",
     {"--reporters=console", "--minimal"},
 };
 
 /** @brief Verbose console output */
-static inline const auto verbose = reporter{
+static const auto verbose = reporter{
     "console.verbose",
     ".txt",
     {"--reporters=console", "--success"},
@@ -72,14 +72,14 @@ static inline const auto verbose = reporter{
 } // namespace console
 
 /** @brief Doctest-style XML output */
-static inline const auto xml = reporter{
+static const auto xml = reporter{
     "xml",
     ".xml",
     {"--reporters=xml"},
 };
 
 /** @brief JUnit-style XML output */
-static inline const auto junit = reporter{
+static const auto junit = reporter{
     "junit",
     ".xml",
     {"--reporters=junit"},
