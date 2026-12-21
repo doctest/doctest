@@ -29,6 +29,7 @@ int main(int argc, char **argv) {
         auto was_evaluated = false;
         CHECK(was_evaluated = true);
         assert(was_evaluated == false);
+        static_cast<void>(was_evaluated);
     }
 
     // Exception assertions are similarly not evaluated
@@ -61,6 +62,7 @@ int main(int argc, char **argv) {
         {
             auto *opts = doctest::getContextOptions();
             assert(opts == nullptr);
+            static_cast<void>(opts);
         }
 
         // doctest::registerExceptionTranslator<T>

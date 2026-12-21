@@ -15,7 +15,7 @@ static inline const doctest::detail::ContextState &context_options(doctest::Cont
 
 } // namespace
 
-/** @private Forward-declarations of internal comparators */
+/** @brief Forward-declarations of internal comparators */
 namespace doctest {
 namespace detail {
 extern bool fileOrderComparator(const TestCase *, const TestCase *);
