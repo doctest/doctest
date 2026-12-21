@@ -44,10 +44,12 @@ TEST_SUITE("[INFO] Logging messages") {
         CHECK(false);
     }
 
+    DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH("-Wmissing-noreturn")
     TEST_CASE("[subprocess] Logging content with a failed assertion" * subprocess::only()) {
         INFO(x);
         throw exception();
     }
+    DOCTEST_CLANG_SUPPRESS_WARNING_POP
 
     TEST_CASE("Logging behaves as expected") {
         auto exe = executable::current();

@@ -39,13 +39,13 @@ TEST_CASE("Short-form macros") {
     CHECK_MACRO_EQ(REGISTER_REPORTER(name, priority, reporter), DOCTEST_REGISTER_REPORTER(name, priority, reporter));
     CHECK_MACRO_EQ(REGISTER_LISTENER(name, priority, reporter), DOCTEST_REGISTER_LISTENER(name, priority, reporter));
 
+    // clang-format off
     CHECK_MACRO_EQ((TEST_CASE_TEMPLATE(name, T, type - list)), (DOCTEST_TEST_CASE_TEMPLATE(name, T, type - list)));
     CHECK_MACRO_EQ((TEST_CASE_TEMPLATE_DEFINE(name, T, id)), (DOCTEST_TEST_CASE_TEMPLATE_DEFINE(name, T, id)));
     CHECK_MACRO_EQ((TEST_CASE_TEMPLATE_INVOKE(id, type - list)), (DOCTEST_TEST_CASE_TEMPLATE_INVOKE(id, type - list)));
     CHECK_MACRO_EQ((TEST_CASE_TEMPLATE_APPLY(id, type - list)), (DOCTEST_TEST_CASE_TEMPLATE_APPLY(id, type - list)));
-    CHECK_MACRO_EQ(
-        (TEST_CASE_TEMPLATE_INSTANTIATE(id, type - list)), (DOCTEST_TEST_CASE_TEMPLATE_INSTANTIATE(id, type - list))
-    );
+    CHECK_MACRO_EQ((TEST_CASE_TEMPLATE_INSTANTIATE(id, type - list)), (DOCTEST_TEST_CASE_TEMPLATE_INSTANTIATE(id, type - list)));
+    // clang-format on
 
     CHECK_MACRO_EQ((SCENARIO_TEMPLATE(name, T, type - list)), (DOCTEST_SCENARIO_TEMPLATE(name, T, type - list)));
     CHECK_MACRO_EQ((SCENARIO_TEMPLATE_DEFINE(name, T, id)), (DOCTEST_SCENARIO_TEMPLATE_DEFINE(name, T, id)));
@@ -113,28 +113,17 @@ TEST_CASE("Short-form macros") {
     CHECK_MACRO_EQ(CHECK_THROWS_AS_MESSAGE(expr, ex, message), DOCTEST_CHECK_THROWS_AS_MESSAGE(expr, ex, message));
     CHECK_MACRO_EQ(REQUIRE_THROWS_AS_MESSAGE(expr, ex, message), DOCTEST_REQUIRE_THROWS_AS_MESSAGE(expr, ex, message));
 
-    CHECK_MACRO_EQ(
-        WARN_THROWS_WITH_MESSAGE(expr, with, message), DOCTEST_WARN_THROWS_WITH_MESSAGE(expr, with, message)
-    );
-    CHECK_MACRO_EQ(
-        CHECK_THROWS_WITH_MESSAGE(expr, with, message), DOCTEST_CHECK_THROWS_WITH_MESSAGE(expr, with, message)
-    );
-    CHECK_MACRO_EQ(
-        REQUIRE_THROWS_WITH_MESSAGE(expr, with, message), DOCTEST_REQUIRE_THROWS_WITH_MESSAGE(expr, with, message)
-    );
+    // clang-format off
+    CHECK_MACRO_EQ(WARN_THROWS_WITH_MESSAGE(expr, with, message), DOCTEST_WARN_THROWS_WITH_MESSAGE(expr, with, message));
+    CHECK_MACRO_EQ(CHECK_THROWS_WITH_MESSAGE(expr, with, message), DOCTEST_CHECK_THROWS_WITH_MESSAGE(expr, with, message));
+    CHECK_MACRO_EQ(REQUIRE_THROWS_WITH_MESSAGE(expr, with, message), DOCTEST_REQUIRE_THROWS_WITH_MESSAGE(expr, with, message));
+    // clang-format on
 
-    CHECK_MACRO_EQ(
-        WARN_THROWS_WITH_AS_MESSAGE(expr, with, ex, message),
-        DOCTEST_WARN_THROWS_WITH_AS_MESSAGE(expr, with, ex, message)
-    );
-    CHECK_MACRO_EQ(
-        CHECK_THROWS_WITH_AS_MESSAGE(expr, with, ex, message),
-        DOCTEST_CHECK_THROWS_WITH_AS_MESSAGE(expr, with, ex, message)
-    );
-    CHECK_MACRO_EQ(
-        REQUIRE_THROWS_WITH_AS_MESSAGE(expr, with, ex, message),
-        DOCTEST_REQUIRE_THROWS_WITH_AS_MESSAGE(expr, with, ex, message)
-    );
+    // clang-format off
+    CHECK_MACRO_EQ(WARN_THROWS_WITH_AS_MESSAGE(expr, with, ex, message), DOCTEST_WARN_THROWS_WITH_AS_MESSAGE(expr, with, ex, message));
+    CHECK_MACRO_EQ(CHECK_THROWS_WITH_AS_MESSAGE(expr, with, ex, message), DOCTEST_CHECK_THROWS_WITH_AS_MESSAGE(expr, with, ex, message));
+    CHECK_MACRO_EQ(REQUIRE_THROWS_WITH_AS_MESSAGE(expr, with, ex, message), DOCTEST_REQUIRE_THROWS_WITH_AS_MESSAGE(expr, with, ex, message));
+    // clang-format on
 
     CHECK_MACRO_EQ(WARN_NOTHROW_MESSAGE(expr, message), DOCTEST_WARN_NOTHROW_MESSAGE(expr, message));
     CHECK_MACRO_EQ(CHECK_NOTHROW_MESSAGE(expr, message), DOCTEST_CHECK_NOTHROW_MESSAGE(expr, message));
@@ -216,9 +205,9 @@ TEST_CASE("BDD aliases") {
 
     CHECK_MACRO_EQ(SCENARIO_METHOD(fixture, name), TEST_CASE_FIXTURE(fixture, "  Scenario: " name));
 
-    CHECK_MACRO_EQ(
-        (SCENARIO_TEMPLATE(name, T, type - list)), (TEST_CASE_TEMPLATE("  Scenario: " name, T, type - list))
-    );
+    // clang-format off
+    CHECK_MACRO_EQ((SCENARIO_TEMPLATE(name, T, type - list)), (TEST_CASE_TEMPLATE("  Scenario: " name, T, type - list)));
+    // clang-format on
 
     CHECK_MACRO_EQ((SCENARIO_TEMPLATE_DEFINE(name, T, id)), (TEST_CASE_TEMPLATE_DEFINE("  Scenario: " name, T, id)));
 
@@ -240,21 +229,16 @@ TEST_CASE("Logging macros") {
     CHECK_MACRO_EQ(FAIL_CHECK(arg - list), DOCTEST_ADD_AT_IMPL(is_check, __FILE__, __LINE__, var, arg - list));
     CHECK_MACRO_EQ(FAIL(arg - list), DOCTEST_ADD_AT_IMPL(is_require, __FILE__, __LINE__, var, arg - list));
 
+    // clang-format off
     CHECK_MACRO_EQ(ADD_MESSAGE_AT(file, line, arg - list), DOCTEST_ADD_AT_IMPL(is_warn, file, line, var, arg - list));
-    CHECK_MACRO_EQ(
-        ADD_FAIL_CHECK_AT(file, line, arg - list), DOCTEST_ADD_AT_IMPL(is_check, file, line, var, arg - list)
-    );
+    CHECK_MACRO_EQ(ADD_FAIL_CHECK_AT(file, line, arg - list), DOCTEST_ADD_AT_IMPL(is_check, file, line, var, arg - list));
     CHECK_MACRO_EQ(ADD_FAIL_AT(file, line, arg - list), DOCTEST_ADD_AT_IMPL(is_require, file, line, var, arg - list));
+    // clang-format on
 #undef var
 
-    CHECK_MACRO_EQ(
-        CAPTURE(x),
-        INFO(
-            "x"
-            " := ",
-            x
-        )
-    );
+    // clang-format off
+    CHECK_MACRO_EQ(CAPTURE(x), INFO("x" " := ", x));
+    // clang-format on
 }
 
 TEST_CASE("Assertion macros") {
@@ -306,21 +290,17 @@ TEST_CASE("Assertion macros") {
     CHECK_MACRO_EQ(CHECK_THROWS_AS(expr, as), DOCTEST_ASSERT_THROWS_AS(expr, DT_CHECK_THROWS_AS, "", as));
     CHECK_MACRO_EQ(REQUIRE_THROWS_AS(expr, as), DOCTEST_ASSERT_THROWS_AS(expr, DT_REQUIRE_THROWS_AS, "", as));
 
+    // clang-format off
     CHECK_MACRO_EQ(WARN_THROWS_WITH(expr, with), DOCTEST_ASSERT_THROWS_WITH(expr, "expr", DT_WARN_THROWS_WITH, with));
     CHECK_MACRO_EQ(CHECK_THROWS_WITH(expr, with), DOCTEST_ASSERT_THROWS_WITH(expr, "expr", DT_CHECK_THROWS_WITH, with));
-    CHECK_MACRO_EQ(
-        REQUIRE_THROWS_WITH(expr, with), DOCTEST_ASSERT_THROWS_WITH(expr, "expr", DT_REQUIRE_THROWS_WITH, with)
-    );
+    CHECK_MACRO_EQ(REQUIRE_THROWS_WITH(expr, with), DOCTEST_ASSERT_THROWS_WITH(expr, "expr", DT_REQUIRE_THROWS_WITH, with));
+    // clang-format on
 
-    CHECK_MACRO_EQ(
-        WARN_THROWS_WITH_AS(expr, with, as), DOCTEST_ASSERT_THROWS_AS(expr, DT_WARN_THROWS_WITH_AS, with, as)
-    );
-    CHECK_MACRO_EQ(
-        CHECK_THROWS_WITH_AS(expr, with, as), DOCTEST_ASSERT_THROWS_AS(expr, DT_CHECK_THROWS_WITH_AS, with, as)
-    );
-    CHECK_MACRO_EQ(
-        REQUIRE_THROWS_WITH_AS(expr, with, as), DOCTEST_ASSERT_THROWS_AS(expr, DT_REQUIRE_THROWS_WITH_AS, with, as)
-    );
+    // clang-format off
+    CHECK_MACRO_EQ(WARN_THROWS_WITH_AS(expr, with, as), DOCTEST_ASSERT_THROWS_AS(expr, DT_WARN_THROWS_WITH_AS, with, as));
+    CHECK_MACRO_EQ(CHECK_THROWS_WITH_AS(expr, with, as), DOCTEST_ASSERT_THROWS_AS(expr, DT_CHECK_THROWS_WITH_AS, with, as));
+    CHECK_MACRO_EQ(REQUIRE_THROWS_WITH_AS(expr, with, as), DOCTEST_ASSERT_THROWS_AS(expr, DT_REQUIRE_THROWS_WITH_AS, with, as));
+    // clang-format on
 
     CHECK_MACRO_EQ(WARN_NOTHROW(expr), DOCTEST_ASSERT_NOTHROW(DT_WARN_NOTHROW, expr));
     CHECK_MACRO_EQ(CHECK_NOTHROW(expr), DOCTEST_ASSERT_NOTHROW(DT_CHECK_NOTHROW, expr));

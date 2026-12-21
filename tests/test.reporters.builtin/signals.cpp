@@ -33,6 +33,8 @@ TEST_CASE("[subprocess][unix] SIGINT" * subprocess::only()) {
 }
 #endif
 
+DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH("-Wmissing-noreturn")
 TEST_CASE("[subprocess][exception] Exception" * subprocess::only()) {
     throw exception();
 }
+DOCTEST_CLANG_SUPPRESS_WARNING_POP

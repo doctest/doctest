@@ -28,9 +28,11 @@ static const auto args = arg_list{
 } // namespace
 
 TEST_SUITE("Throwing a user-specified exception") {
+    DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH("-Wmissing-noreturn")
     TEST_CASE("[subprocess] Throwing an exception outside of a subcase" * subprocess::only()) {
         throw exception();
     }
+    DOCTEST_CLANG_SUPPRESS_WARNING_POP
 
     TEST_CASE("[subprocess] Throwing an exception within a subcase" * subprocess::only()) {
         SUBCASE("Subcase") {
@@ -38,10 +40,12 @@ TEST_SUITE("Throwing a user-specified exception") {
         }
     }
 
+    DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH("-Wmissing-noreturn")
     TEST_CASE("[subprocess] Throwing an exception after a subcase completes" * subprocess::only()) {
         SUBCASE("Subcase") {}
         throw exception();
     }
+    DOCTEST_CLANG_SUPPRESS_WARNING_POP
 
     TEST_CASE("Running test cases which throw exceptions") {
         auto exe = executable::current();

@@ -20,7 +20,7 @@ static const auto args = arg_list{
 } // namespace
 
 TEST_SUITE("Plain test cases with a single generator") {
-    TEST_CASE("[subprocess] Generator with a singleton value" * subprocess::only()) {
+    TEST_CASE("[subprocess][single] Generator with a singleton value" * subprocess::only()) {
         auto x = GENERATE(42);
         MESSAGE("x := " * x);
     }
@@ -28,7 +28,8 @@ TEST_SUITE("Plain test cases with a single generator") {
     TEST_CASE("Test cases are run as many times as they have generator values") {
         auto exe = executable::current();
         auto reporter = reporters::console::verbose;
-        auto result = exe.run(args + reporter.args);
+        auto focus = arg_list{"--test-case=*[subprocess][single]*"};
+        auto result = exe.run(args + reporter.args + focus);
 
         CHECK(result.exit_code == 0);
         CHECK(result.err == "");
@@ -36,7 +37,7 @@ TEST_SUITE("Plain test cases with a single generator") {
             ===============================================================================
             test.generators.cpp:0:
             TEST SUITE: Plain test cases with a single generator
-            TEST CASE:  [subprocess] Generator with a singleton value
+            TEST CASE:  [subprocess][single] Generator with a singleton value
 
             test.generators.cpp:0: MESSAGE: x := 42
 
@@ -49,7 +50,7 @@ TEST_SUITE("Plain test cases with a single generator") {
 }
 
 TEST_SUITE("Plain test cases with multiple generators") {
-    TEST_CASE("[subprocess] Two generators with two values each" * subprocess::only()) {
+    TEST_CASE("[subprocess][multiple] Two generators with two values each" * subprocess::only()) {
         auto x = GENERATE(1, 2);
         auto y = GENERATE(3, 4);
         MESSAGE("x := " * x * ", y := " * y);
@@ -58,22 +59,16 @@ TEST_SUITE("Plain test cases with multiple generators") {
     TEST_CASE("Generators form cartesian products") {
         auto exe = executable::current();
         auto reporter = reporters::console::verbose;
-        auto result = exe.run(args + reporter.args);
+        auto focus = arg_list{"--test-case=*[subprocess][multiple]*"};
+        auto result = exe.run(args + reporter.args + focus);
 
         CHECK(result.exit_code == 0);
         CHECK(result.err == "");
         CHECK(result.out == text::dedent(R"(
             ===============================================================================
             test.generators.cpp:0:
-            TEST SUITE: Plain test cases with a single generator
-            TEST CASE:  [subprocess] Generator with a singleton value
-
-            test.generators.cpp:0: MESSAGE: x := 42
-
-            ===============================================================================
-            test.generators.cpp:0:
             TEST SUITE: Plain test cases with multiple generators
-            TEST CASE:  [subprocess] Two generators with two values each
+            TEST CASE:  [subprocess][multiple] Two generators with two values each
 
             test.generators.cpp:0: MESSAGE: x := 1, y := 3
 
@@ -84,7 +79,7 @@ TEST_SUITE("Plain test cases with multiple generators") {
             test.generators.cpp:0: MESSAGE: x := 2, y := 4
 
             ===============================================================================
-            [doctest] test cases: 2 | 2 passed | 0 failed |
+            [doctest] test cases: 1 | 1 passed | 0 failed |
             [doctest] assertions: 0 | 0 passed | 0 failed |
             [doctest] Status: SUCCESS!
         )"));
