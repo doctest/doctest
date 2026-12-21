@@ -1,8 +1,8 @@
 ===============================================================================
-{source-directory}/tests/test.reporters.builtin/signals.cpp:36:
+{source-directory}/tests/test.reporters.builtin/signals.cpp:37:
 TEST CASE:  [subprocess][exception] Exception
 
-{source-directory}/tests/test.reporters.builtin/signals.cpp:36: ERROR: test case THREW exception: exception
+{source-directory}/tests/test.reporters.builtin/signals.cpp:37: ERROR: test case THREW exception: exception
 
 ===============================================================================
 [doctest] test cases: 1 | 0 passed | 1 failed |
