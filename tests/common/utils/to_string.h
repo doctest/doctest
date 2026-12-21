@@ -11,14 +11,13 @@
 
 namespace doctest {
 
-/** @private */
+/** @brief Active formatter */
 #if defined(UTILS_TO_STRING_FORMATTER)
 thread_local inline auto formatter = utils::formatters::UTILS_TO_STRING_FORMATTER;
 #else
 thread_local inline auto formatter = utils::formatters::compact;
 #endif
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const ContextOptions &options) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("ContextOptions", [&] -> void {
@@ -61,12 +60,10 @@ inline std::ostream &operator<<(std::ostream &os, const ContextOptions &options)
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, assertType::Enum type) {
     return os << assertString(type);
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const AssertData &data) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("AssertData", [&] -> void {
@@ -85,7 +82,6 @@ inline std::ostream &operator<<(std::ostream &os, const AssertData &data) {
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const detail::Result &result) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("detail::Result", [&] -> void {
@@ -95,7 +91,6 @@ inline std::ostream &operator<<(std::ostream &os, const detail::Result &result) 
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const SubcaseSignature &subcase) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("SubcaseSignature", [&] -> void {
@@ -106,7 +101,6 @@ inline std::ostream &operator<<(std::ostream &os, const SubcaseSignature &subcas
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const detail::Subcase &subcase) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("detail::Subcase", [&] -> void {
@@ -116,7 +110,6 @@ inline std::ostream &operator<<(std::ostream &os, const detail::Subcase &subcase
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const detail::TestSuite &test_suite) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("detail::TestSuite", [&] -> void {
@@ -134,7 +127,6 @@ inline std::ostream &operator<<(std::ostream &os, const detail::TestSuite &test_
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const TestCaseData &test_case) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("TestCaseData", [&] -> void {
@@ -155,7 +147,6 @@ inline std::ostream &operator<<(std::ostream &os, const TestCaseData &test_case)
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const detail::TestCase &test_case) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("detail::TestCase", [&] -> void {
@@ -166,77 +157,66 @@ inline std::ostream &operator<<(std::ostream &os, const detail::TestCase &test_c
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const test_suite &decorator) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("test_suite", [&] -> void { formatter.field("data", decorator.data); });
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const description &decorator) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("description", [&] -> void { formatter.field("data", decorator.data); });
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const skip &decorator) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("skip", [&] -> void { formatter.field("data", decorator.data); });
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const focus &decorator) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("focus", [&] -> void { formatter.field("data", decorator.data); });
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const no_breaks &decorator) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("no_breaks", [&] -> void { formatter.field("data", decorator.data); });
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const no_output &decorator) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("no_output", [&] -> void { formatter.field("data", decorator.data); });
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const timeout &decorator) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("timeout", [&] -> void { formatter.field("data", decorator.data); });
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const may_fail &decorator) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("may_fail", [&] -> void { formatter.field("data", decorator.data); });
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const should_fail &decorator) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("should_fail", [&] -> void { formatter.field("data", decorator.data); });
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const expected_failures &decorator) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("expected_failures", [&] -> void { formatter.field("data", decorator.data); });
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const MessageData &message) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("MessageData", [&] -> void {
@@ -248,7 +228,6 @@ inline std::ostream &operator<<(std::ostream &os, const MessageData &message) {
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, TestCaseFailureReason::Enum reason) {
     switch (reason) {
         case TestCaseFailureReason::None:                     return os << "None";
@@ -265,7 +244,6 @@ inline std::ostream &operator<<(std::ostream &os, TestCaseFailureReason::Enum re
     }
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const CurrentTestCaseStats &stats) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("CurrentTestCaseStats", [&] -> void {
@@ -278,7 +256,6 @@ inline std::ostream &operator<<(std::ostream &os, const CurrentTestCaseStats &st
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const TestCaseException &exception) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("TestCaseException", [&] -> void {
@@ -288,7 +265,6 @@ inline std::ostream &operator<<(std::ostream &os, const TestCaseException &excep
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const TestRunStats &stats) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("TestRunStats", [&] -> void {
@@ -302,7 +278,6 @@ inline std::ostream &operator<<(std::ostream &os, const TestRunStats &stats) {
     });
 }
 
-/** @private */
 inline std::ostream &operator<<(std::ostream &os, const QueryData &query) {
     return formatter.with(os, [&] -> void {
         formatter.aggregate("QueryData", [&] -> void {

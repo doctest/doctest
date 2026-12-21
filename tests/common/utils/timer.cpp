@@ -3,7 +3,7 @@
 namespace utils {
 namespace timer {
 
-/** @private Global tick */
+/** @brief Global tick */
 static tick_type current = tick_type{0};
 
 tick_type current_tick() noexcept {

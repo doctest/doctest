@@ -14,10 +14,10 @@ namespace utils {
 
 class fixture {
 private:
-    /** @private Relative path to fixture */
+    /** @brief Relative path to fixture */
     filesystem::path _path;
 
-    /** @private Replacements to apply to @ref _path contents */
+    /** @brief Replacements to apply to @ref _path contents */
     std::vector<text::replacer> _replacements;
 
 public:
@@ -55,8 +55,6 @@ public:
      *
      */
     friend bool operator==(std::string, fixture);
-
-    /** @copydoc operator==(std::string, fixture) */
     friend bool operator==(fixture, std::string);
 };
 

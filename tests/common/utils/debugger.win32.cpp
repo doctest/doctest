@@ -5,7 +5,7 @@
 namespace utils {
 namespace debugger {
 
-/** @private Debugger context */
+/** @brief Debugger context */
 struct context {
     /** @brief VEH handle */
     void *handle;
@@ -14,10 +14,10 @@ struct context {
     handler_type handler;
 };
 
-/** @private Debugger context */
+/** @brief Debugger context */
 static std::optional<context> ctx = std::nullopt;
 
-/** @private Vectored exception handler */
+/** @brief Vectored exception handler */
 extern "C" static inline LONG WINAPI veh(PEXCEPTION_POINTERS info) {
     if (info->ExceptionRecord->ExceptionCode == EXCEPTION_BREAKPOINT) {
 #if defined(_M_AMD64)

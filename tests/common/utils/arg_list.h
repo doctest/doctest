@@ -9,7 +9,7 @@ namespace utils {
 /** @brief Convenience wrapper around std::vector<std::string> for command-line arguments */
 class arg_list {
 private:
-    /** @private Stored value */
+    /** @brief Stored value */
     std::vector<std::string> _raw;
 
 public:

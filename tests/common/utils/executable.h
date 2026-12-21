@@ -14,7 +14,7 @@ namespace utils {
 
 class executable {
 private:
-    /** @private Path to executable file */
+    /** @brief Path to executable file */
     std::string _exe;
 
     /** @brief Constructs a @ref executable */

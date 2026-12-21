@@ -13,7 +13,7 @@
 
 namespace utils {
 
-/** @private */
+/** @brief Utility class for formatting text */
 class formatter {
 public:
     /** @brief Pre-entry indent */
@@ -29,10 +29,10 @@ public:
     const bool always_include_delimiter;
 
 private:
-    /** @private Active @p std::ostream objects */
+    /** @brief Active @p std::ostream objects */
     std::stack<std::ostream *> contexts = {};
 
-    /** @private Fields emitted per aggregate */
+    /** @brief Fields emitted per aggregate */
     std::stack<std::size_t> field_counts = {};
 
 public:
