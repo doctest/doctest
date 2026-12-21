@@ -1,0 +1,14 @@
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/subcases.cpp:27:
+TEST CASE:  [subprocess][bdd] Test case using BDD subcases
+     Given: A pre-condition
+      When: An action
+      Then: A failing post-condition
+
+{source-directory}/tests/test.reporters.builtin/subcases.cpp:39: ERROR: CHECK( x == 3 ) is NOT correct!
+  values: CHECK( 2 == 3 )
+
+===============================================================================
+[doctest] test cases: 1 | 0 passed | 1 failed |
+[doctest] assertions: 2 | 1 passed | 1 failed |
+[doctest] Status: FAILURE!

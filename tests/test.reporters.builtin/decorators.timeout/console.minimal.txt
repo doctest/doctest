@@ -1,0 +1,10 @@
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:45:
+TEST SUITE: [subprocess][timeout]
+TEST CASE:  Test case exceeding its timeout
+
+Test case exceeded time limit of 0.500000!
+===============================================================================
+[doctest] test cases: 3 | 2 passed | 1 failed |
+[doctest] assertions: 0 | 0 passed | 0 failed |
+[doctest] Status: FAILURE!

@@ -1,0 +1,10 @@
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/signals.cpp:31:
+TEST CASE:  [subprocess][unix] SIGINT
+
+{source-directory}/tests/test.reporters.builtin/signals.cpp:31: FATAL ERROR: test case CRASHED: SIGINT - Terminal interrupt signal
+
+===============================================================================
+[doctest] test cases: 1 | 0 passed | 1 failed |
+[doctest] assertions: 0 | 0 passed | 0 failed |
+[doctest] Status: FAILURE!

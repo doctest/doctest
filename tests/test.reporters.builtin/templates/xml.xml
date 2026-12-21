@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctest binary="{binary}" version="{version}">
+  <Options order_by="file" rand_seed="0" first="0" last="4294967295" abort_after="0" subcase_filter_levels="2147483647" case_sensitive="false" no_throw="false" no_skip="false"/>
+  <TestSuite>
+    <TestCase name="[subprocess] Templated test case&lt;char>" filename="{source-directory}/tests/test.reporters.builtin/templates.cpp" line="5">
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/templates.cpp" line="8">
+        <Original>
+          value == T{1}
+        </Original>
+        <Expanded>
+          0 == 1
+        </Expanded>
+      </Expression>
+      <OverallResultsAsserts successes="1" failures="1" test_case_success="false"/>
+    </TestCase>
+    <TestCase name="[subprocess] Templated test case&lt;int>" filename="{source-directory}/tests/test.reporters.builtin/templates.cpp" line="5">
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/templates.cpp" line="8">
+        <Original>
+          value == T{1}
+        </Original>
+        <Expanded>
+          0 == 1
+        </Expanded>
+      </Expression>
+      <OverallResultsAsserts successes="1" failures="1" test_case_success="false"/>
+    </TestCase>
+  </TestSuite>
+  <OverallResultsAsserts successes="2" failures="2"/>
+  <OverallResultsTestCases successes="0" failures="2"/>
+</doctest>

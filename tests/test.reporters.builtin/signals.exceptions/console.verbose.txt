@@ -1,0 +1,12 @@
+[doctest] doctest version is "{version}"
+[doctest] run with "--help" for options
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/signals.cpp:37:
+TEST CASE:  [subprocess][exception] Exception
+
+{source-directory}/tests/test.reporters.builtin/signals.cpp:37: ERROR: test case THREW exception: exception
+
+===============================================================================
+[doctest] test cases: 1 | 0 passed | 1 failed |
+[doctest] assertions: 0 | 0 passed | 0 failed |
+[doctest] Status: FAILURE!

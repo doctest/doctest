@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="{binary}" errors="0" failures="1" tests="2" doctest_version="{version}">
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/subcases.cpp" name="[subprocess][flat] Test case using flat subcases/#1" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/subcases.cpp" name="[subprocess][flat] Test case using flat subcases/#2" status="run">
+      <failure message="false" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/subcases.cpp:11:
+CHECK( false ) is NOT correct!
+  values: CHECK( false )
+
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

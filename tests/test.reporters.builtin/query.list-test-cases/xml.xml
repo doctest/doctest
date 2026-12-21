@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctest binary="{binary}" version="{version}">
+  <Options order_by="file" rand_seed="0" first="0" last="4294967295" abort_after="0" subcase_filter_levels="2147483647" case_sensitive="false" no_throw="false" no_skip="false"/>
+  <TestCase name="[query] Test case #1.1" testsuite="[query] Test suite #1" filename="{source-directory}/tests/test.reporters.builtin/query.cpp" line="6" skipped="false"/>
+  <TestCase name="[query] Test case #1.2" testsuite="[query] Test suite #1" filename="{source-directory}/tests/test.reporters.builtin/query.cpp" line="7" skipped="false"/>
+  <TestCase name="[query] Test case #1.3" testsuite="[query] Test suite #1" filename="{source-directory}/tests/test.reporters.builtin/query.cpp" line="8" skipped="false"/>
+  <TestCase name="[query] Test case #2.1" testsuite="[query] Test suite #2" filename="{source-directory}/tests/test.reporters.builtin/query.cpp" line="12" skipped="false"/>
+  <TestCase name="[query] Test case #2.2" testsuite="[query] Test suite #2" filename="{source-directory}/tests/test.reporters.builtin/query.cpp" line="13" skipped="false"/>
+  <TestCase name="[query] Test case #2.3" testsuite="[query] Test suite #2" filename="{source-directory}/tests/test.reporters.builtin/query.cpp" line="14" skipped="false"/>
+  <OverallResultsTestCases unskipped="6"/>
+</doctest>

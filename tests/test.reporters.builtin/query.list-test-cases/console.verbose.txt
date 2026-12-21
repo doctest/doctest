@@ -1,0 +1,10 @@
+[doctest] listing all test case names
+===============================================================================
+[query] Test case #1.1
+[query] Test case #1.2
+[query] Test case #1.3
+[query] Test case #2.1
+[query] Test case #2.2
+[query] Test case #2.3
+===============================================================================
+[doctest] unskipped test cases passing the current filters: 6

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="{binary}" errors="0" failures="8" tests="16" doctest_version="{version}">
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/asserts.cpp" name="[subprocess] Passing assertions" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/asserts.cpp" name="[subprocess] Failing assertions" status="run">
+      <failure message="false" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:24:
+CHECK( f ) is NOT correct!
+  values: CHECK( false )
+
+      </failure>
+      <failure message="true" type="CHECK_FALSE">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:25:
+CHECK_FALSE( t ) is NOT correct!
+  values: CHECK_FALSE( true )
+
+      </failure>
+      <failure message="1 == 2" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:27:
+CHECK( x == y ) is NOT correct!
+  values: CHECK( 1 == 2 )
+
+      </failure>
+      <failure message="1 != 1" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:28:
+CHECK( x != x ) is NOT correct!
+  values: CHECK( 1 != 1 )
+
+      </failure>
+      <failure message="2 &lt;  1" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:29:
+CHECK( y &lt; x ) is NOT correct!
+  values: CHECK( 2 &lt;  1 )
+
+      </failure>
+      <failure message="3 &lt;= 1" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:30:
+CHECK( z &lt;= x ) is NOT correct!
+  values: CHECK( 3 &lt;= 1 )
+
+      </failure>
+      <failure message="1 >  2" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:31:
+CHECK( x > y ) is NOT correct!
+  values: CHECK( 1 >  2 )
+
+      </failure>
+      <failure message="1 >= 2" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:32:
+CHECK( x >= y ) is NOT correct!
+  values: CHECK( 1 >= 2 )
+
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>
