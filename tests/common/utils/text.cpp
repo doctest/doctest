@@ -51,14 +51,13 @@ std::vector<std::string> split(const std::string &text, char delimiter, bool kee
 }
 
 std::string join(std::vector<std::string> lines, std::string delimiter) noexcept {
-    auto result = std::string { };
+    auto result = std::string{};
     for (const auto &line: lines) {
         result += line + delimiter;
     }
 
     return result;
 }
-
 
 std::string dedent(const std::string &text) noexcept {
     const auto count_char = [](std::string line, char c) {

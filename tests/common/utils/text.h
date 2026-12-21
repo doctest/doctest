@@ -57,12 +57,12 @@ struct replacer {
     std::string anchor;
     std::string value;
 
-    friend inline std::string operator*(std::string lhs, const replacer &rhs) {
-        return replace(lhs, {{ rhs.anchor, rhs.value }});
+    inline friend std::string operator*(std::string lhs, const replacer &rhs) {
+        return replace(lhs, {{rhs.anchor, rhs.value}});
     }
 
-    friend inline std::string operator*(const char *lhs, const replacer &rhs) {
-        return replace(lhs, {{ rhs.anchor, rhs.value }});
+    inline friend std::string operator*(const char *lhs, const replacer &rhs) {
+        return replace(lhs, {{rhs.anchor, rhs.value}});
     }
 };
 

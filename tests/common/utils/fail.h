@@ -6,10 +6,10 @@
 #pragma once
 
 #if defined(__cpp_exceptions)
-  #include <stdexcept>
+#include <stdexcept>
 #else
-  #include <cstdlib>
-  #include <iostream>
+#include <cstdlib>
+#include <iostream>
 #endif
 
 namespace utils {

@@ -9,7 +9,6 @@
 #include <utils/formatters.h>
 #include <utils/text.h>
 
-
 namespace doctest {
 
 /** @private */
