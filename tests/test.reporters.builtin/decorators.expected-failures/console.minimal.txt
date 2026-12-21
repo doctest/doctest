@@ -1,0 +1,30 @@
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:64:
+TEST SUITE: [subprocess][expected_failures]
+TEST CASE:  Test case which must succeed
+
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:64: ERROR: CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:65:
+TEST SUITE: [subprocess][expected_failures]
+TEST CASE:  Test case which have 1 failure
+
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:65: ERROR: CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+Failed exactly 1 times as expected so marking it as not failed!
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:66:
+TEST SUITE: [subprocess][expected_failures]
+TEST CASE:  Test case which have 2 failure
+
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:66: ERROR: CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+Didn't fail exactly 2 times so marking it as failed!
+===============================================================================
+[doctest] test cases: 3 | 1 passed | 2 failed |
+[doctest] assertions: 6 | 3 passed | 3 failed |
+[doctest] Status: FAILURE!

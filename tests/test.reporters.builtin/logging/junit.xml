@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="{binary}" errors="0" failures="2" tests="2" doctest_version="{version}">
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/logging.cpp" name="[subprocess] Info/Without failed assertion" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/logging.cpp" name="[subprocess] Info/With failed assertion" status="run">
+      <failure message="false" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/logging.cpp:12:
+CHECK( false ) is NOT correct!
+  values: CHECK( false )
+  logged: Content
+
+      </failure>
+    </testcase>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/logging.cpp" name="[subprocess] Message" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/logging.cpp" name="[subprocess] Attached failure" status="run">
+      <failure message="Something went wrong" type="FAIL_CHECK">
+example.cpp:42:
+Something went wrong
+
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

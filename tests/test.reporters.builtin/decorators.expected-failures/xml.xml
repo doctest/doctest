@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctest binary="{binary}" version="{version}">
+  <Options order_by="file" rand_seed="0" first="0" last="4294967295" abort_after="0" subcase_filter_levels="2147483647" case_sensitive="false" no_throw="false" no_skip="false"/>
+  <TestSuite name="[subprocess][expected_failures]">
+    <TestCase name="Test case which must succeed" filename="{source-directory}/tests/test.reporters.builtin/decorators.cpp" line="64">
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/decorators.cpp" line="64">
+        <Original>
+          passes
+        </Original>
+        <Expanded>
+          false
+        </Expanded>
+      </Expression>
+      <OverallResultsAsserts successes="1" failures="1" test_case_success="false"/>
+    </TestCase>
+    <TestCase name="Test case which have 1 failure" filename="{source-directory}/tests/test.reporters.builtin/decorators.cpp" line="65">
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/decorators.cpp" line="65">
+        <Original>
+          passes
+        </Original>
+        <Expanded>
+          false
+        </Expanded>
+      </Expression>
+      <OverallResultsAsserts successes="1" failures="1" test_case_success="true" expected_failures="1"/>
+    </TestCase>
+    <TestCase name="Test case which have 2 failure" filename="{source-directory}/tests/test.reporters.builtin/decorators.cpp" line="66">
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/decorators.cpp" line="66">
+        <Original>
+          passes
+        </Original>
+        <Expanded>
+          false
+        </Expanded>
+      </Expression>
+      <OverallResultsAsserts successes="1" failures="1" test_case_success="false" expected_failures="2"/>
+    </TestCase>
+  </TestSuite>
+  <OverallResultsAsserts successes="3" failures="3"/>
+  <OverallResultsTestCases successes="1" failures="2"/>
+</doctest>

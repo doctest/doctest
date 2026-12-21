@@ -1,0 +1,25 @@
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/logging.cpp:5:
+TEST CASE:  [subprocess] Info
+  With failed assertion
+
+{source-directory}/tests/test.reporters.builtin/logging.cpp:12: ERROR: CHECK( false ) is NOT correct!
+  values: CHECK( false )
+  logged: Content
+
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/logging.cpp:16:
+TEST CASE:  [subprocess] Message
+
+{source-directory}/tests/test.reporters.builtin/logging.cpp:17: MESSAGE: Content
+
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/logging.cpp:20:
+TEST CASE:  [subprocess] Attached failure
+
+example.cpp:42: ERROR: Something went wrong
+
+===============================================================================
+[doctest] test cases: 3 | 1 passed | 2 failed |
+[doctest] assertions: 2 | 0 passed | 2 failed |
+[doctest] Status: FAILURE!

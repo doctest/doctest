@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="{binary}" errors="0" failures="2" tests="4" doctest_version="{version}">
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case which must succeed" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case which must succeed" status="run">
+      <failure message="false" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:58:
+CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+      </failure>
+    </testcase>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case which should fail" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case which should fail" status="run">
+      <failure message="false" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:59:
+CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

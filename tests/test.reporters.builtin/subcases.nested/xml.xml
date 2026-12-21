@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctest binary="{binary}" version="{version}">
+  <Options order_by="file" rand_seed="0" first="0" last="4294967295" abort_after="0" subcase_filter_levels="2147483647" case_sensitive="false" no_throw="false" no_skip="false"/>
+  <TestSuite>
+    <TestCase name="[subprocess][nested] Test case using nested subcases" filename="{source-directory}/tests/test.reporters.builtin/subcases.cpp" line="15">
+      <SubCase name="#1" filename="{source-directory}/tests/test.reporters.builtin/subcases.cpp" line="16">
+        <SubCase name="#1.1" filename="{source-directory}/tests/test.reporters.builtin/subcases.cpp" line="17">
+        </SubCase>
+      </SubCase>
+      <SubCase name="#1" filename="{source-directory}/tests/test.reporters.builtin/subcases.cpp" line="16">
+        <SubCase name="#1.2" filename="{source-directory}/tests/test.reporters.builtin/subcases.cpp" line="21">
+          <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/subcases.cpp" line="22">
+            <Original>
+              false
+            </Original>
+            <Expanded>
+              false
+            </Expanded>
+          </Expression>
+        </SubCase>
+      </SubCase>
+      <OverallResultsAsserts successes="1" failures="1" test_case_success="false"/>
+    </TestCase>
+  </TestSuite>
+  <OverallResultsAsserts successes="1" failures="1"/>
+  <OverallResultsTestCases successes="0" failures="1"/>
+</doctest>

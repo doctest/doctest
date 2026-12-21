@@ -1,0 +1,35 @@
+[doctest] doctest version is "{version}"
+[doctest] run with "--help" for options
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:23:
+TEST SUITE: [subprocess][asserts][decomposing] Decomposing assertions
+TEST CASE:  [subprocess] Failing assertions
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:24: ERROR: CHECK( f ) is NOT correct!
+  values: CHECK( false )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:25: ERROR: CHECK_FALSE( t ) is NOT correct!
+  values: CHECK_FALSE( true )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:27: ERROR: CHECK( x == y ) is NOT correct!
+  values: CHECK( 1 == 2 )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:28: ERROR: CHECK( x != x ) is NOT correct!
+  values: CHECK( 1 != 1 )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:29: ERROR: CHECK( y < x ) is NOT correct!
+  values: CHECK( 2 <  1 )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:30: ERROR: CHECK( z <= x ) is NOT correct!
+  values: CHECK( 3 <= 1 )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:31: ERROR: CHECK( x > y ) is NOT correct!
+  values: CHECK( 1 >  2 )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:32: ERROR: CHECK( x >= y ) is NOT correct!
+  values: CHECK( 1 >= 2 )
+
+===============================================================================
+[doctest] test cases:  2 | 1 passed | 1 failed |
+[doctest] assertions: 16 | 8 passed | 8 failed |
+[doctest] Status: FAILURE!

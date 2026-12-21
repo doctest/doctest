@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="{binary}" errors="1" failures="3" tests="6" doctest_version="{version}">
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case which must succeed" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case which must succeed" status="run">
+      <failure message="false" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:64:
+CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+      </failure>
+    </testcase>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case which have 1 failure" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case which have 1 failure" status="run">
+      <failure message="false" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:65:
+CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+      </failure>
+    </testcase>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case which have 2 failure" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case which have 2 failure" status="run">
+      <failure message="false" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:66:
+CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+      </failure>
+      <error message="should_fail">
+        Should have failed exactly 2 times, but didn't
+      </error>
+    </testcase>
+  </testsuite>
+</testsuites>
