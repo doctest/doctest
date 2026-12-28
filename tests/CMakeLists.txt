@@ -116,6 +116,7 @@ doctest_add_unit_test(
 doctest_add_unit_test(
     SOURCE test.asserts.throw.cpp
     WITH_MAIN
+    EXCEPT [[ FNOEXCEPT ]]
 )
 
 doctest_add_unit_test(
@@ -519,6 +520,11 @@ doctest_add_unit_test(
     SOURCE test.test-cases.class.cpp
     WITH_MAIN
     CXX_STANDARD 17
+    EXCEPT [[
+        CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND
+        CMAKE_CXX_COMPILER_VERSION MATCHES "^3\\.9" OR
+        CMAKE_CXX_COMPILER_VERSION MATCHES "^4\\.0"
+    ]]
 )
 
 doctest_add_unit_test(

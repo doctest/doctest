@@ -21,13 +21,13 @@ if(WIN32)
         utils/debugger.win32.cpp
         utils/env.win32.cpp
     )
-elseif(LINUX)
+elseif(UNIX AND NOT APPLE)
     target_sources(
         common PRIVATE
         utils/debugger.linux.cpp
         utils/env.linux.cpp
     )
-elseif(MAC)
+elseif(APPLE)
     target_sources(
         common PRIVATE
         # No debugger implementation
