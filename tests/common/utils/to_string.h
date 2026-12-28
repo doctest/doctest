@@ -13,9 +13,9 @@ namespace doctest {
 
 /** @brief Active formatter */
 #if defined(UTILS_TO_STRING_FORMATTER)
-thread_local inline auto formatter = utils::formatters::UTILS_TO_STRING_FORMATTER;
+thread_local auto formatter = utils::formatters::UTILS_TO_STRING_FORMATTER;
 #else
-thread_local inline auto formatter = utils::formatters::compact;
+thread_local auto formatter = utils::formatters::compact;
 #endif
 
 inline std::ostream &operator<<(std::ostream &os, const ContextOptions &options) {
