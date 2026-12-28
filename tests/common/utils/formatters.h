@@ -30,10 +30,10 @@ public:
 
 private:
     /** @brief Active @p std::ostream objects */
-    std::stack<std::ostream *> contexts = {};
+    std::stack<std::ostream *> contexts{};
 
     /** @brief Fields emitted per aggregate */
-    std::stack<std::size_t> field_counts = {};
+    std::stack<std::size_t> field_counts{};
 
 public:
     /** @brief Constructor */
@@ -143,7 +143,8 @@ private:
             }
         }
 
-        static_cast<void>((context << ... << std::forward<Args>(args)));
+        using fold = int[];
+        static_cast<void>(fold{0, (static_cast<void>(context << std::forward<Args>(args)), 0)...});
     }
 };
 
