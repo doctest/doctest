@@ -111,6 +111,7 @@ doctest_add_unit_test(
 doctest_add_unit_test(
     SOURCE test.asserts.out-of-test.cpp
     WITH_MAIN
+    EXCEPT [[ FNOEXCEPT ]]
 )
 
 doctest_add_unit_test(
