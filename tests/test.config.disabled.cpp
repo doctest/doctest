@@ -5,7 +5,11 @@
 
 static auto was_test_run = false;
 
-DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH("-Wunused-template")
+DOCTEST_CLANG_SUPPRESS_WARNING_PUSH
+#if DOCTEST_CLANG >= DOCTEST_COMPILER(5, 0, 0)
+DOCTEST_CLANG_SUPPRESS_WARNING("-Wunused-template")
+#endif
+
 TEST_CASE("Test are not registered when compiled under DOCTEST_CONFIG_DISABLE") {
     was_test_run = true;
 }
