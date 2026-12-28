@@ -72,11 +72,8 @@ void mkdir(path p) {
     }
 }
 
-void remove(path p) {
-    if (std::remove(p.c_str()) != 0) {
-        auto reason = "cannot remove file '" + p + "'";
-        fail(reason.c_str());
-    }
+void remove(path p) noexcept {
+    static_cast<void>(std::remove(p.c_str()));
 }
 
 std::string read(FILE *fp) {

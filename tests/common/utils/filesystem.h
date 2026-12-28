@@ -33,7 +33,7 @@ bool exists(path) noexcept;
 void mkdir(path);
 
 /** @brief Removes the given file */
-void remove(path);
+void remove(path) noexcept;
 
 /** @return the contents of the file descriptor */
 std::string read(FILE *);
