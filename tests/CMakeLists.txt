@@ -521,6 +521,7 @@ doctest_add_unit_test(
     SOURCE test.test-cases.class.cpp
     WITH_MAIN
     CXX_STANDARD 17
+    IF [[ "cxx_std_17" IN_LIST CMAKE_CXX_COMPILE_FEATURES ]]
     EXCEPT [[
         CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND
         CMAKE_CXX_COMPILER_VERSION MATCHES "^3\\.9" OR
