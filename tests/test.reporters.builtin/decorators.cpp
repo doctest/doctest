@@ -15,19 +15,19 @@ using namespace utils;
 
 using doctest::description;
 TEST_SUITE("[subprocess][description]" * subprocess::only() * description("Test suite description")) {
-    AUTO_TEST_CASE("Undecorated test case");
-    AUTO_TEST_CASE("Decorated test case" * description("Test case description"));
+    AUTO_TEST_CASE("Undecorated test case")
+    AUTO_TEST_CASE("Decorated test case" * description("Test case description"))
 }
 
 using doctest::skip;
 TEST_SUITE("[subprocess][skip]" * subprocess::only()) {
-    AUTO_TEST_CASE("Skipped test case" * skip(true));
+    AUTO_TEST_CASE("Skipped test case" * skip(true))
 }
 
 using doctest::no_output;
 TEST_SUITE("[subprocess][no_output]" * subprocess::only()) {
-    AUTO_TEST_CASE("Test case with output" * no_output(false));
-    AUTO_TEST_CASE("Test case without output" * no_output(true));
+    AUTO_TEST_CASE("Test case with output" * no_output(false))
+    AUTO_TEST_CASE("Test case without output" * no_output(true))
 }
 
 using doctest::timeout;
@@ -49,19 +49,19 @@ TEST_SUITE("[subprocess][timeout]" * subprocess::only()) {
 
 using doctest::may_fail;
 TEST_SUITE("[subprocess][may_fail]" * subprocess::only()) {
-    AUTO_TEST_CASE("Test case which must succeed" * may_fail(false));
-    AUTO_TEST_CASE("Test case which may fail" * may_fail(true));
+    AUTO_TEST_CASE("Test case which must succeed" * may_fail(false))
+    AUTO_TEST_CASE("Test case which may fail" * may_fail(true))
 }
 
 using doctest::should_fail;
 TEST_SUITE("[subprocess][should_fail]" * subprocess::only()) {
-    AUTO_TEST_CASE("Test case which must succeed" * should_fail(false));
-    AUTO_TEST_CASE("Test case which should fail" * should_fail(true));
+    AUTO_TEST_CASE("Test case which must succeed" * should_fail(false))
+    AUTO_TEST_CASE("Test case which should fail" * should_fail(true))
 }
 
 using doctest::expected_failures;
 TEST_SUITE("[subprocess][expected_failures]" * subprocess::only()) {
-    AUTO_TEST_CASE("Test case which must succeed" * expected_failures(0));
-    AUTO_TEST_CASE("Test case which have 1 failure" * expected_failures(1));
-    AUTO_TEST_CASE("Test case which have 2 failure" * expected_failures(2));
+    AUTO_TEST_CASE("Test case which must succeed" * expected_failures(0))
+    AUTO_TEST_CASE("Test case which have 1 failure" * expected_failures(1))
+    AUTO_TEST_CASE("Test case which have 2 failure" * expected_failures(2))
 }

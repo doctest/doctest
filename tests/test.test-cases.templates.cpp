@@ -22,9 +22,16 @@ const auto args = arg_list{
 
 TEST_SUITE("[TEST_CASE_TEMPLATE] Templated test cases") {
 
+    DOCTEST_CLANG_SUPPRESS_WARNING_PUSH
+#if DOCTEST_CLANG >= DOCTEST_COMPILER(5, 0, 0)
+    DOCTEST_CLANG_SUPPRESS_WARNING("-Wunused-template")
+#endif
+
     TEST_CASE_TEMPLATE("[subprocess] No instantiations" * subprocess::only(), T, ) {
         T::this_is_never_instantiated();
     }
+
+    DOCTEST_CLANG_SUPPRESS_WARNING_POP
 
     TEST_CASE_TEMPLATE("[subprocess] Multiple discrete instantiations" * subprocess::only(), T, int, char, bool) {
         static_assert(
@@ -129,9 +136,16 @@ TEST_SUITE("[TEST_CASE_TEMPLATE] Templated test cases") {
 
 TEST_SUITE("[SCENARIO_TEMPLATE] Templated test cases") {
 
+    DOCTEST_CLANG_SUPPRESS_WARNING_PUSH
+#if DOCTEST_CLANG >= DOCTEST_COMPILER(5, 0, 0)
+    DOCTEST_CLANG_SUPPRESS_WARNING("-Wunused-template")
+#endif
+
     SCENARIO_TEMPLATE("[subprocess] No instantiations" * subprocess::only(), T, ) {
         T::this_is_never_instantiated();
     }
+
+    DOCTEST_CLANG_SUPPRESS_WARNING_POP
 
     SCENARIO_TEMPLATE("[subprocess] Multiple discrete instantiations" * subprocess::only(), T, int, char, bool) {
         static_assert(

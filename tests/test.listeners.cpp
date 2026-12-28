@@ -23,7 +23,7 @@ const auto args = arg_list{
 /** @brief Reporter which prints all of its arguments */
 class example : public doctest::IReporter {
 private:
-    std::stringstream ignore = {};
+    std::stringstream ignore{};
     std::ostream &os;
 
 public:

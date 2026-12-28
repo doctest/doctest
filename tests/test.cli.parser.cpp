@@ -7,6 +7,11 @@
 #include <string>
 #include <vector>
 
+DOCTEST_GCC_SUPPRESS_WARNING_PUSH
+#if (DOCTEST_GCC >= DOCTEST_COMPILER(5, 0, 0)) && (DOCTEST_GCC < DOCTEST_COMPILER(6, 0, 0))
+DOCTEST_GCC_SUPPRESS_WARNING("-Wstrict-overflow")
+#endif
+
 namespace {
 
 template <typename T>
@@ -1220,3 +1225,5 @@ TEST_CASE("-ntio / --no-time-in-output=<bool>") {
         CHECK(opts.no_time_in_output == value.out);
     }
 }
+
+DOCTEST_GCC_SUPPRESS_WARNING_POP
