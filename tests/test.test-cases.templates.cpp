@@ -250,9 +250,17 @@ TEST_SUITE("[SCENARIO_TEMPLATE] Templated test cases") {
 
 TEST_SUITE("[TEST_CASE_TEMPLATE_DEFINE][TEST_CASE_TEMPLATE_INVOKE] Templated test cases") {
 
+    DOCTEST_CLANG_SUPPRESS_WARNING_PUSH
+    DOCTEST_CLANG_SUPPRESS_WARNING("-Wunused-member-function")
+#if DOCTEST_CLANG >= DOCTEST_COMPILER(5, 0, 0)
+    DOCTEST_CLANG_SUPPRESS_WARNING("-Wunused-template")
+#endif
+
     TEST_CASE_TEMPLATE_DEFINE("[subprocess] No instantiations" * subprocess::only(), T, tc1) {
         T::this_is_never_instantiated();
     }
+
+    DOCTEST_CLANG_SUPPRESS_WARNING_POP
 
     TEST_CASE_TEMPLATE_DEFINE("[subprocess] Multiple discrete instantiations" * subprocess::only(), T, tc2) {
         static_assert(
@@ -466,9 +474,17 @@ TEST_SUITE("[TEST_CASE_TEMPLATE_DEFINE][TEST_CASE_TEMPLATE_APPLY] Templated test
 
 TEST_SUITE("[SCENARIO_TEMPLATE_DEFINE][TEST_CASE_TEMPLATE_INVOKE] Templated test cases") {
 
+    DOCTEST_CLANG_SUPPRESS_WARNING_PUSH
+    DOCTEST_CLANG_SUPPRESS_WARNING("-Wunused-member-function")
+#if DOCTEST_CLANG >= DOCTEST_COMPILER(5, 0, 0)
+    DOCTEST_CLANG_SUPPRESS_WARNING("-Wunused-template")
+#endif
+
     SCENARIO_TEMPLATE_DEFINE("[subprocess] No instantiations" * subprocess::only(), T, tc1) {
         T::this_is_never_instantiated();
     }
+
+    DOCTEST_CLANG_SUPPRESS_WARNING_POP
 
     SCENARIO_TEMPLATE_DEFINE("[subprocess] Multiple discrete instantiations" * subprocess::only(), T, tc2) {
         static_assert(
