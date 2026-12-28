@@ -35,11 +35,11 @@ inline options parse(std::initializer_list<std::string> args) {
     }
 
     doctest::Context ctx(static_cast<int>(tmp.size()), tmp.data());
-    auto &state = **reinterpret_cast<const doctest::detail::ContextState **>(&ctx);
+    auto &state = **reinterpret_cast<const doctest::detail::ContextState **>(&ctx); // NOLINT
     auto result = options{};
 
     // Bulk copy all the ContextOptions members
-    static_cast<doctest::ContextOptions &>(result) = static_cast<doctest::ContextOptions>(state);
+    static_cast<doctest::ContextOptions &>(result) = static_cast<doctest::ContextOptions>(state); // NOLINT
     // ...then the ContextState filters
     std::copy(state.filters.begin(), state.filters.end(), result.filters.begin());
 

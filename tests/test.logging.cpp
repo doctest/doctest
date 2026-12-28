@@ -9,7 +9,7 @@ using namespace utils;
 
 namespace {
 /** @brief constants */
-static constexpr auto x = 1;
+constexpr auto x = 1;
 
 /** @brief User-specified exception */
 class exception final : public std::exception {
@@ -20,7 +20,7 @@ class exception final : public std::exception {
 };
 
 /** @brief standard command line arguments */
-static const auto args = arg_list{
+const auto args = arg_list{
     "--no-version",
     "--no-intro",
     "--no-path-filenames",

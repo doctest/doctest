@@ -20,23 +20,22 @@ namespace {
 static const auto fixtures = filesystem::join("tests", "test.reporters.builtin");
 
 /** @brief standard command line arguments */
-static const auto args = arg_list{
+const auto args = arg_list{
     "--no-time-in-output",
     "--no-skipped-summary",
 };
 
 namespace detail {
-static const auto version = []() -> text::replacer { return {"{version}", DOCTEST_VERSION_STR}; };
 
-static const auto binary = []() -> text::replacer {
-    return {"{binary}", doctest::getContextOptions()->binary_name.c_str()};
-};
+const auto version = []() -> text::replacer { return {"{version}", DOCTEST_VERSION_STR}; };
 
-static const auto source_directory = []() -> text::replacer { return {"{source-directory}", ROOT_DIRECTORY}; };
+const auto binary = []() -> text::replacer { return {"{binary}", doctest::getContextOptions()->binary_name.c_str()}; };
+
+const auto source_directory = []() -> text::replacer { return {"{source-directory}", ROOT_DIRECTORY}; };
 
 } // namespace detail
 
-static inline std::vector<text::replacer> replacements() {
+inline std::vector<text::replacer> replacements() {
     return {
         detail::version(),
         detail::binary(),

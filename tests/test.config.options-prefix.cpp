@@ -10,7 +10,7 @@ using namespace utils;
 namespace {
 
 /** @brief standard command line arguments */
-static const auto args = arg_list{
+const auto args = arg_list{
     "--ns-no-version",
     "--ns-no-intro",
 };

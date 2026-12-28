@@ -32,11 +32,12 @@ inline void log_and_continue(const doctest::AssertData &data) {
 /** @brief Log the failure and exit the program */
 [[noreturn]] inline void log_and_exit(const doctest::AssertData &data) {
     log_and_continue(data);
-    std::exit(1);
+    std::exit(1); // NOLINT(concurrency-mt-unsafe)
 }
 
 /** @brief Available handlers */
-static const auto table = std::map<std::string, handler *>{
+// NOLINTNEXTLINE(bugprone-throwing-static-initialization)
+const auto table = std::map<std::string, handler *>{
     {"nullptr", nullptr},
     {"no_op", no_op},
     {"log_and_continue", log_and_continue},
@@ -63,7 +64,7 @@ inline void require(bool value) {
 }
 
 /** @brief Available actions */
-static const auto table = std::map<std::string, action *>{
+const auto table = std::map<std::string, action *>{
     {"warn", warn},
     {"check", check},
     {"require", require},

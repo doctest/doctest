@@ -9,7 +9,7 @@ using namespace utils;
 
 namespace {
 /** @brief standard command line arguments */
-static const auto args = arg_list{
+const auto args = arg_list{
     "--no-version",
     "--no-intro",
     "--no-path-filenames",
@@ -56,7 +56,7 @@ public:
 DOCTEST_REGISTER_REPORTER("compact", 0, reporter);
 
 /** @return the @ref input with its lines sorted */
-static inline std::string sort_lines(std::string input) {
+inline std::string sort_lines(const std::string &input) {
     auto lines = text::split(input);
     std::sort(lines.begin(), lines.end());
     return text::join(lines);

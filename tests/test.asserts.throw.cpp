@@ -10,11 +10,11 @@ using namespace utils;
 namespace {
 
 /** @brief Function which does not throw */
-static inline void nothrow() {}
+inline void nothrow() {}
 
 /** @brief Function which throws */
 template <typename Exception, typename... Args>
-static inline void throws(Args &&...args) {
+inline void throws(Args &&...args) {
     // Required to convince clang that this isn't a [[noreturn]] function
     volatile bool maybe = true;
     if (maybe) {
@@ -23,7 +23,7 @@ static inline void throws(Args &&...args) {
 }
 
 /** @brief standard command line arguments */
-static const auto args = arg_list{
+const auto args = arg_list{
     "--no-version",
     "--no-intro",
     "--no-path-filenames",

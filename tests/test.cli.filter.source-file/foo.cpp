@@ -3,7 +3,7 @@
 using namespace utils;
 
 namespace {
-static constexpr auto t = true, f = false;
+constexpr auto t = true, f = false;
 } // namespace
 
 TEST_CASE("[foo] Passing assertion" * subprocess::only()) {

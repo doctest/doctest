@@ -6,11 +6,11 @@
 namespace {
 
 /** @return a @ref doctest::ContextOptions stored within a @ref doctest::Context object */
-static inline const doctest::detail::ContextState &context_options(doctest::Context &ctx) {
+inline const doctest::detail::ContextState &context_options(doctest::Context &ctx) {
     // doctest::Context contains a private pointer to the doctest::ContextState
     // that it parses; we can't access it due to modifiers,
     // but we can just pun and pray :)
-    return **reinterpret_cast<const doctest::detail::ContextState **>(&ctx);
+    return **reinterpret_cast<const doctest::detail::ContextState **>(&ctx); // NOLINT
 }
 
 } // namespace

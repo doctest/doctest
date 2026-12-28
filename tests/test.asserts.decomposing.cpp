@@ -13,7 +13,7 @@ constexpr auto x = 1, y = 2, z = 3;
 constexpr auto t = true, f = false;
 
 /** @brief standard command line arguments */
-static const auto args = arg_list{
+const auto args = arg_list{
     "--no-version",
     "--no-intro",
     "--no-path-filenames",

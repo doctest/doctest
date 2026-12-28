@@ -3,8 +3,8 @@
 using namespace utils;
 
 namespace {
-static constexpr auto x = 1, y = 2, z = 3;
-static constexpr auto t = true, f = false;
+constexpr auto x = 1, y = 2, z = 3;
+constexpr auto t = true, f = false;
 } // namespace
 
 TEST_SUITE("[subprocess][asserts][decomposing] Decomposing assertions" * subprocess::only()) {

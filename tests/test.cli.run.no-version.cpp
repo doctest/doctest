@@ -6,10 +6,10 @@ using namespace utils;
 namespace {
 
 /** @brief a substitution from {version} -> DOCTEST_VERSION_STR */
-static const auto version = [] { return text::replacer{"{version}", DOCTEST_VERSION_STR}; };
+const auto version = [] { return text::replacer{"{version}", DOCTEST_VERSION_STR}; };
 
 /** @brief Banner text */
-static const auto banner = R"([doctest] doctest version is "{version}")" * version();
+const auto banner = R"([doctest] doctest version is "{version}")" * version();
 
 } // namespace
 

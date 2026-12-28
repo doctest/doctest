@@ -4,12 +4,11 @@
 #include <utils/subprocess.h>
 #include <utils/text.h>
 using namespace utils;
-using doctest::Contains;
 
 namespace {
 
 /** @brief standard command line arguments */
-static const auto args = arg_list{
+const auto args = arg_list{
     "--no-version",
     "--no-intro",
     "--no-line-numbers",
