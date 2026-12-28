@@ -26,7 +26,7 @@ static_assert(static_cast<int>(option::enable_async) == subprocess_option_enable
 static_assert(static_cast<int>(option::no_window) == subprocess_option_no_window, "mismatch");
 static_assert(static_cast<int>(option::search_user_path) == subprocess_option_search_user_path, "mismatch");
 
-result run(const std::string &exe, const std::vector<std::string> &args, option options) {
+result run(std::string exe, std::vector<std::string> args, option options) {
     auto command_line = std::vector<const char *>{};
     command_line.push_back(exe.c_str());
     for (const auto &arg: args) {
