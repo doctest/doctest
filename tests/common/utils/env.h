@@ -15,10 +15,10 @@ namespace env {
 std::vector<std::string> enumerate() noexcept;
 
 /** @return true if the environment variable is present */
-inline bool is_set(std::string key) noexcept;
+bool is_set(const std::string &key) noexcept;
 
 /** @return the value of the environment variable, or a default value if missing */
-std::string get(std::string key, std::string value_if_missing = "") noexcept;
+std::string get(const std::string &key, const std::string &value_if_missing = "") noexcept;
 
 } // namespace env
 } // namespace utils

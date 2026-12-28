@@ -53,7 +53,7 @@ struct result {
  * Runs the given executable as a subprocess.
  * Execution will be blocked until the subprocess terminates.
  */
-result run(std::string exe, std::vector<std::string> args, option options);
+result run(const std::string &exe, const std::vector<std::string> &args, option options);
 
 /** @return true if the current process was launched via @ref subprocess::run */
 bool is_subprocess() noexcept;
