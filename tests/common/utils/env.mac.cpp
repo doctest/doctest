@@ -8,7 +8,7 @@ namespace env {
 std::vector<std::string> enumerate() noexcept {
     auto **env = *_NSGetEnviron();
     if (env == nullptr) {
-        return result;
+        return {};
     }
 
     auto begin = env;
