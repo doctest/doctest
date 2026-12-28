@@ -25,17 +25,17 @@ enum class option : int {
 /** @brief operator~ */
 inline option operator~(option value) noexcept {
     auto mask = (1u << 5) - 1;
-    return static_cast<option>(~static_cast<int>(value) & mask);
+    return static_cast<option>(~static_cast<int>(value) & mask); // NOLINT
 }
 
 /** @brief operator| */
 inline option operator|(option lhs, option rhs) noexcept {
-    return static_cast<option>(static_cast<int>(lhs) | static_cast<int>(rhs));
+    return static_cast<option>(static_cast<int>(lhs) | static_cast<int>(rhs)); // NOLINT
 }
 
 /** @brief operator& */
 inline option operator&(option lhs, option rhs) noexcept {
-    return static_cast<option>(static_cast<int>(lhs) & static_cast<int>(rhs));
+    return static_cast<option>(static_cast<int>(lhs) & static_cast<int>(rhs)); // NOLINT
 }
 
 struct result {
