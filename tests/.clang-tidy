@@ -1,0 +1,5 @@
+InheritParentConfig: true
+Checks: >
+  -bugprone-throwing-static-initialization,
+  -cert-err58-cpp,
+  -clang-diagnostic-unsafe-buffer-usage
