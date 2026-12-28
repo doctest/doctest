@@ -15,7 +15,7 @@ void set(tick_type now) noexcept {
 }
 
 void set(std::chrono::microseconds us) {
-    return set(static_cast<tick_type>(us.count()));
+    set(static_cast<tick_type>(us.count()));
 }
 
 void advance_by(tick_type delta) noexcept {
@@ -23,7 +23,7 @@ void advance_by(tick_type delta) noexcept {
 }
 
 void advance_by(std::chrono::microseconds us) {
-    return advance_by(static_cast<tick_type>(us.count()));
+    advance_by(static_cast<tick_type>(us.count()));
 }
 
 } // namespace timer
