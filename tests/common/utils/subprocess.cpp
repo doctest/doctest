@@ -58,6 +58,7 @@ result run(std::string exe, std::vector<std::string> args, option options) {
 
     auto exit_code = int{};
     if (subprocess_join(&state, &exit_code) != 0) {
+        subprocess_destroy(&state);
         fail("failed to join process");
     }
 
