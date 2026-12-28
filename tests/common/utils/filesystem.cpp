@@ -72,8 +72,11 @@ void mkdir(path p) {
     }
 }
 
-void remove(path p) noexcept {
-    std::remove(p.c_str());
+void remove(path p) {
+    if (std::remove(p.c_str()) != 0) {
+        auto reason = "cannot remove file '" + p + "'";
+        fail(reason.c_str());
+    }
 }
 
 std::string read(FILE *fp) {
@@ -105,7 +108,11 @@ std::string read(path p) {
     }
 
     auto result = read(fp);
-    std::fclose(fp);
+    if (std::fclose(fp) != 0) {
+        auto reason = "cannot close '" + p + "'";
+        fail(reason.c_str());
+    }
+
     return result;
 }
 
@@ -117,7 +124,10 @@ void write(path p, std::string text) {
     }
 
     write(fp, text);
-    std::fclose(fp);
+    if (std::fclose(fp) != 0) {
+        auto reason = "cannot close '" + p + "'";
+        fail(reason.c_str());
+    }
 }
 
 } // namespace filesystem

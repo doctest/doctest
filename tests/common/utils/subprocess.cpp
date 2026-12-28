@@ -61,11 +61,14 @@ result run(std::string exe, std::vector<std::string> args, option options) {
         fail("failed to join process");
     }
 
-    return {
+    auto r = result{
         exit_code,
         text::sanitize(filesystem::read(subprocess_stdout(&state))),
         text::sanitize(filesystem::read(subprocess_stderr(&state))),
     };
+
+    subprocess_destroy(&state);
+    return r;
 }
 
 bool is_subprocess() noexcept {
