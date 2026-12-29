@@ -144,6 +144,9 @@ class Compiler:
 
   @property
   def arch_flags(self):
+    if self.os == "Windows" and self.exe == "clang-cl":
+      return ["/EHsc"]
+
     if (self.arch == "x64") or (self.arch == "arm64"):
       return []
 
