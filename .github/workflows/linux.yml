@@ -190,10 +190,52 @@ jobs:
 
       - name: Install
         run: |
-          wget -O - https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB 2>/dev/null | gpg --dearmor - | sudo tee /usr/share/keyrings/oneapi-archive-keyring.gpg >/dev/null
-          echo "deb [signed-by=/usr/share/keyrings/oneapi-archive-keyring.gpg] https://apt.repos.intel.com/oneapi all main" | sudo tee /etc/apt/sources.list.d/oneapi.list >/dev/null
           sudo apt-get update
-          sudo apt-get install -y intel-oneapi-compiler-dpcpp-cpp-and-cpp-classic ninja-build
+          sudo apt-get install -y ninja-build
+
+          # Intel's PPA is broken, so we need to pull .deb files directly for now
+          # TODO: Revert once the PPA is fixed
+          BASE_URL="https://apt.repos.intel.com/oneapi/pool/main"
+          mkdir -p /tmp/oneapi/
+
+          wget -q                                                                                                          \
+            -P /tmp/oneapi/                                                                                                \
+            "${BASE_URL}/intel-oneapi-compiler-dpcpp-cpp-and-cpp-classic-2023.2.4-49553_amd64.deb"                         \
+            "${BASE_URL}/intel-oneapi-compiler-dpcpp-cpp-and-cpp-classic-2023.2.4-2023.2.4-49553_amd64.deb"                \
+            "${BASE_URL}/intel-oneapi-compiler-dpcpp-cpp-and-cpp-classic-runtime-2023.2.4-2023.2.4-49553_amd64.deb"        \
+            "${BASE_URL}/intel-oneapi-compiler-dpcpp-cpp-classic-fortran-shared-runtime-2023.2.4-2023.2.4-49553_amd64.deb" \
+            "${BASE_URL}/intel-oneapi-dpcpp-cpp-2023.2.4-2023.2.4-49553_amd64.deb"                                         \
+            "${BASE_URL}/intel-oneapi-compiler-dpcpp-cpp-and-cpp-classic-common-2023.2.4-2023.2.4-49553_all.deb"           \
+            "${BASE_URL}/intel-oneapi-common-vars-2026.3.0-102_all.deb"                                                    \
+            "${BASE_URL}/intel-oneapi-common-licensing-2023.2.0-2023.2.0-49462_all.deb"                                    \
+            "${BASE_URL}/intel-oneapi-compiler-dpcpp-cpp-runtime-2023.2.4-2023.2.4-49553_amd64.deb"                        \
+            "${BASE_URL}/intel-oneapi-compiler-shared-runtime-2023.2.4-2023.2.4-49553_amd64.deb"                           \
+            "${BASE_URL}/intel-oneapi-compiler-dpcpp-cpp-common-2023.2.4-2023.2.4-49553_all.deb"                           \
+            "${BASE_URL}/intel-oneapi-compiler-shared-2023.2.4-2023.2.4-49553_amd64.deb"                                   \
+            "${BASE_URL}/intel-oneapi-tbb-devel-2021.10.0-2021.10.0-49541_amd64.deb"                                       \
+            "${BASE_URL}/intel-oneapi-dev-utilities-2021.10.0-2021.10.0-49423_amd64.deb"                                   \
+            "${BASE_URL}/intel-oneapi-common-licensing-2026.3-2026.3.0-102_all.deb"                                        \
+            "${BASE_URL}/intel-oneapi-common-oneapi-vars-2026.3-2026.3.0-102_all.deb"                                      \
+            "${BASE_URL}/intel-oneapi-tbb-2021.10.0-2021.10.0-49541_amd64.deb"                                             \
+            "${BASE_URL}/intel-oneapi-openmp-2023.2.4-2023.2.4-49553_amd64.deb"                                            \
+            "${BASE_URL}/intel-oneapi-compiler-dpcpp-eclipse-cfg-2026.2.2-5_all.deb"                                       \
+            "${BASE_URL}/intel-oneapi-compiler-cpp-eclipse-cfg-2026.2.2-5_all.deb"                                         \
+            "${BASE_URL}/intel-oneapi-icc-eclipse-plugin-cpp-2023.2.4-2023.2.4-49553_all.deb"                              \
+            "${BASE_URL}/intel-oneapi-compiler-shared-common-2023.2.4-2023.2.4-49553_all.deb"                              \
+            "${BASE_URL}/intel-oneapi-dpcpp-debugger-2023.2.0-2023.2.0-49330_amd64.deb"                                    \
+            "${BASE_URL}/intel-oneapi-tbb-common-devel-2021.10.0-2021.10.0-49541_all.deb"                                  \
+            "${BASE_URL}/intel-oneapi-condaindex-2023.2.0-49417_amd64.deb"                                                 \
+            "${BASE_URL}/intel-oneapi-dev-utilities-eclipse-cfg-2021.10.0-49423_all.deb"                                   \
+            "${BASE_URL}/intel-oneapi-tbb-common-2021.10.0-2021.10.0-49541_all.deb"                                        \
+            "${BASE_URL}/intel-oneapi-openmp-common-2023.2.4-2023.2.4-49553_all.deb"                                       \
+            "${BASE_URL}/intel-oneapi-compiler-dpcpp-eclipse-cfg-2026.2-2026.2.2-5_all.deb"                                \
+            "${BASE_URL}/intel-oneapi-compiler-cpp-eclipse-cfg-2026.2-2026.2.2-5_all.deb"                                  \
+            "${BASE_URL}/intel-oneapi-common-licensing-2026.2-2026.2.0-35_all.deb"                                         \
+            "${BASE_URL}/intel-oneapi-common-oneapi-vars-2026.2-2026.2.0-35_all.deb"
+
+          sudo dpkg -i /tmp/oneapi/*.deb
+          sudo apt-get install -f -y
+          sudo rm -rf /tmp/oneapi/
 
       - name: Generate
         run: |
