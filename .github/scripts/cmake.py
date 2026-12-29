@@ -135,6 +135,11 @@ class Compiler:
   def warning_flags(self):
     if self.os == "macOS" and self.exe == "xcode":
       return ["-Wno-poison-system-directories"]
+
+    if self.os == "Windows" and self.exe in {"clang", "clang++", "clang-cl"}:
+      define = "/D" if self.exe == "clang-cl" else "-D"
+      return [f"{define}_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH"]
+
     return []
 
   @property
