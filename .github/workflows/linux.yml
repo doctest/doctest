@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version:    ["22"]
+        version:    ["23"]
         container:  ["ubuntu:26.04"]
         arch:       [x64, x86]
         build-type: [Release, Debug]
@@ -53,6 +53,7 @@ jobs:
           - { version: "19",  container: ubuntu:26.04, arch: x64, build-type: Release, target: test }
           - { version: "20",  container: ubuntu:26.04, arch: x64, build-type: Release, target: test }
           - { version: "21",  container: ubuntu:26.04, arch: x64, build-type: Release, target: test }
+          - { version: "22",  container: ubuntu:26.04, arch: x64, build-type: Release, target: test }
         exclude:
           - { arch: x86, target: tsan }
 
@@ -66,14 +67,19 @@ jobs:
           docker run --name build-container -d -v ${{ github.workspace }}:/workspace ${{ matrix.container }} tail -f /dev/null
 
       - name: Configure LLVM Upstream
-        if: matrix.version == '22'
-        run: |
-          # See apt.llvm.org
-          wget -qO- http://apt.llvm.org/llvm-snapshot.gpg.key \
-            | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc
+        if: matrix.version == '22' || matrix.version == '23'
+        env:
+          CMD: |
+            # See apt.llvm.org
+            apt-get update
+            apt-get install -y wget lsb-release software-properties-common
 
-          sudo add-apt-repository \
-            "deb http://apt.llvm.org/$(lsb_release -cs)/ llvm-toolchain-$(lsb_release -cs)-${{ env.LLVM_VERSION}} main"
+            wget -qO- http://apt.llvm.org/llvm-snapshot.gpg.key \
+              | tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc
+
+            add-apt-repository \
+              "deb http://apt.llvm.org/$(lsb_release -cs)/ llvm-toolchain-$(lsb_release -cs)-${{ matrix.version }} main"
+        run: docker exec build-container bash -eu -c "$CMD"
 
       - name: Install
         env:
