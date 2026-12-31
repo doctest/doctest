@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version:    ["22"]
+        version:    ["23"]
         container:  ["ubuntu:26.04"]
         arch:       [x64, x86]
         build-type: [Release, Debug]
@@ -53,6 +53,7 @@ jobs:
           - { version: "19",  container: ubuntu:26.04, arch: x64, build-type: Release, target: test }
           - { version: "20",  container: ubuntu:26.04, arch: x64, build-type: Release, target: test }
           - { version: "21",  container: ubuntu:26.04, arch: x64, build-type: Release, target: test }
+          - { version: "22",  container: ubuntu:26.04, arch: x64, build-type: Release, target: test }
         exclude:
           - { arch: x86, target: tsan }
 
@@ -66,7 +67,7 @@ jobs:
           docker run --name build-container -d -v ${{ github.workspace }}:/workspace ${{ matrix.container }} tail -f /dev/null
 
       - name: Configure LLVM Upstream
-        if: matrix.version == '22'
+        if: matrix.version == '22' || matrix.version == '23'
         env:
           CMD: |
             # See apt.llvm.org
