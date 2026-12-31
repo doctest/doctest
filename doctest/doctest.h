@@ -8217,10 +8217,13 @@ char *String::allocate(size_type sz) {
         setLast(last - sz);
         return buf;
     } else {
+        auto capacity = sz + 1;
+        auto ptr = new char[capacity];
+
         setOnHeap();
         data.size = sz;
-        data.capacity = data.size + 1;
-        data.ptr = new char[data.capacity];
+        data.capacity = capacity;
+        data.ptr = ptr;
         data.ptr[sz] = '\0';
         return data.ptr;
     }
@@ -8280,10 +8283,13 @@ String::String(const String &other) {
 
 String &String::operator=(const String &other) {
     if (this != &other) {
-        if (!isOnStack())
-            delete[] data.ptr;
-
+        auto *old_ptr = isOnStack() ? nullptr : data.ptr;
         copy(other);
+
+        // NOLINTNEXTLINE(readability-delete-null-pointer)
+        if (old_ptr != nullptr) {
+            delete[] old_ptr;
+        }
     }
 
     return *this;
@@ -8318,18 +8324,20 @@ String &String::operator+=(const String &other) {
             data.size = total_size;
             memcpy(data.ptr + my_old_size, other.c_str(), other_size + 1);
         } else {
-            // resize
-            data.capacity *= 2;
-            if (data.capacity <= total_size)
-                data.capacity = total_size + 1;
-            // alloc new chunk
-            char *temp = new char[data.capacity];
+            // resize + alloc new chunk
+            auto capacity = data.capacity * 2;
+            if (capacity <= total_size) {
+                capacity = total_size + 1;
+            }
+            char *temp = new char[capacity];
+
             // copy current data to new location before releasing it
             memcpy(temp, data.ptr, my_old_size); // skip the +1 ('\0') for speed
             // release old chunk
             delete[] data.ptr;
-            // update the rest of the union members
+            // update the union members
             data.size = total_size;
+            data.capacity = capacity;
             data.ptr = temp;
             // transfer the rest of the data
             memcpy(data.ptr + my_old_size, other.c_str(), other_size + 1);
