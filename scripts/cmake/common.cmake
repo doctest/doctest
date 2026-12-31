@@ -201,6 +201,10 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
         add_compiler_flags(-Wno-unsafe-buffer-usage)
     endif()
 
+    if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL "23.0")
+        add_compiler_flags(-Wno-lifetime-safety-intra-tu-suggestions)
+    endif()
+
     add_compiler_flags(-Qunused-arguments -fcolor-diagnostics) # needed for ccache integration
 endif()
 
