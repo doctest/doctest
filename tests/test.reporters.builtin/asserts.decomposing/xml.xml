@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctest binary="{binary}" version="{version}">
+  <Options order_by="file" rand_seed="0" first="0" last="4294967295" abort_after="0" subcase_filter_levels="2147483647" case_sensitive="false" no_throw="false" no_skip="false"/>
+  <TestSuite name="[subprocess][asserts][decomposing] Decomposing assertions">
+    <TestCase name="[subprocess] Passing assertions" filename="{source-directory}/tests/test.reporters.builtin/asserts.cpp" line="11">
+      <OverallResultsAsserts successes="8" failures="0" test_case_success="true"/>
+    </TestCase>
+    <TestCase name="[subprocess] Failing assertions" filename="{source-directory}/tests/test.reporters.builtin/asserts.cpp" line="23">
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/asserts.cpp" line="24">
+        <Original>
+          f
+        </Original>
+        <Expanded>
+          false
+        </Expanded>
+      </Expression>
+      <Expression success="false" type="CHECK_FALSE" filename="{source-directory}/tests/test.reporters.builtin/asserts.cpp" line="25">
+        <Original>
+          t
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+      </Expression>
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/asserts.cpp" line="27">
+        <Original>
+          x == y
+        </Original>
+        <Expanded>
+          1 == 2
+        </Expanded>
+      </Expression>
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/asserts.cpp" line="28">
+        <Original>
+          x != x
+        </Original>
+        <Expanded>
+          1 != 1
+        </Expanded>
+      </Expression>
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/asserts.cpp" line="29">
+        <Original>
+          y &lt; x
+        </Original>
+        <Expanded>
+          2 &lt;  1
+        </Expanded>
+      </Expression>
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/asserts.cpp" line="30">
+        <Original>
+          z &lt;= x
+        </Original>
+        <Expanded>
+          3 &lt;= 1
+        </Expanded>
+      </Expression>
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/asserts.cpp" line="31">
+        <Original>
+          x > y
+        </Original>
+        <Expanded>
+          1 >  2
+        </Expanded>
+      </Expression>
+      <Expression success="false" type="CHECK" filename="{source-directory}/tests/test.reporters.builtin/asserts.cpp" line="32">
+        <Original>
+          x >= y
+        </Original>
+        <Expanded>
+          1 >= 2
+        </Expanded>
+      </Expression>
+      <OverallResultsAsserts successes="0" failures="8" test_case_success="false"/>
+    </TestCase>
+  </TestSuite>
+  <OverallResultsAsserts successes="8" failures="8"/>
+  <OverallResultsTestCases successes="1" failures="1"/>
+</doctest>

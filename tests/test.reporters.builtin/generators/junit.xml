@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="{binary}" errors="0" failures="1" tests="4" doctest_version="{version}">
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/generators.cpp" name="[subprocess] Test case using generators" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/generators.cpp" name="[subprocess] Test case using generators" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/generators.cpp" name="[subprocess] Test case using generators" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/generators.cpp" name="[subprocess] Test case using generators" status="run">
+      <failure message="6 &lt;= 5" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/generators.cpp:10:
+CHECK( x + y &lt;= 5 ) is NOT correct!
+  values: CHECK( 6 &lt;= 5 )
+  logged: x := 2
+          y := 4
+
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

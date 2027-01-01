@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="{binary}" errors="0" failures="6" tests="12" doctest_version="{version}">
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/asserts.cpp" name="[subprocess] Passing assertions" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/asserts.cpp" name="[subprocess] Failing assertions" status="run">
+      <failure message="1, 2" type="CHECK_EQ">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:47:
+CHECK_EQ( x, y ) is NOT correct!
+  values: CHECK_EQ( 1, 2 )
+
+      </failure>
+      <failure message="1, 1" type="CHECK_NE">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:48:
+CHECK_NE( x, x ) is NOT correct!
+  values: CHECK_NE( 1, 1 )
+
+      </failure>
+      <failure message="2, 1" type="CHECK_LT">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:49:
+CHECK_LT( y, x ) is NOT correct!
+  values: CHECK_LT( 2, 1 )
+
+      </failure>
+      <failure message="3, 1" type="CHECK_LE">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:50:
+CHECK_LE( z, x ) is NOT correct!
+  values: CHECK_LE( 3, 1 )
+
+      </failure>
+      <failure message="1, 2" type="CHECK_GT">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:51:
+CHECK_GT( x, y ) is NOT correct!
+  values: CHECK_GT( 1, 2 )
+
+      </failure>
+      <failure message="1, 2" type="CHECK_GE">
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:52:
+CHECK_GE( x, y ) is NOT correct!
+  values: CHECK_GE( 1, 2 )
+
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

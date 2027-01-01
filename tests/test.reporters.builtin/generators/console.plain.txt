@@ -1,0 +1,15 @@
+[doctest] doctest version is "{version}"
+[doctest] run with "--help" for options
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/generators.cpp:5:
+TEST CASE:  [subprocess] Test case using generators
+
+{source-directory}/tests/test.reporters.builtin/generators.cpp:10: ERROR: CHECK( x + y <= 5 ) is NOT correct!
+  values: CHECK( 6 <= 5 )
+  logged: x := 2
+          y := 4
+
+===============================================================================
+[doctest] test cases: 1 | 0 passed | 1 failed |
+[doctest] assertions: 4 | 3 passed | 1 failed |
+[doctest] Status: FAILURE!

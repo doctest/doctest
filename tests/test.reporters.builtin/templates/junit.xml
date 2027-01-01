@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="{binary}" errors="0" failures="2" tests="4" doctest_version="{version}">
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/templates.cpp" name="[subprocess] Templated test case&lt;char>" status="run">
+      <failure message="0 == 1" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/templates.cpp:8:
+CHECK( value == T{1} ) is NOT correct!
+  values: CHECK( 0 == 1 )
+
+      </failure>
+    </testcase>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/templates.cpp" name="[subprocess] Templated test case&lt;int>" status="run">
+      <failure message="0 == 1" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/templates.cpp:8:
+CHECK( value == T{1} ) is NOT correct!
+  values: CHECK( 0 == 1 )
+
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="{binary}" errors="1" failures="0" tests="0" doctest_version="{version}">
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case without a timeout" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case completing within its timeout" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/decorators.cpp" name="Test case exceeding its timeout" status="run">
+      <error message="timeout">
+        Test case exceeded time limit of 0.500000
+      </error>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,20 @@
+[doctest] doctest version is "{version}"
+[doctest] run with "--help" for options
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/templates.cpp:5:
+TEST CASE:  [subprocess] Templated test case<char>
+
+{source-directory}/tests/test.reporters.builtin/templates.cpp:8: ERROR: CHECK( value == T{1} ) is NOT correct!
+  values: CHECK( 0 == 1 )
+
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/templates.cpp:5:
+TEST CASE:  [subprocess] Templated test case<int>
+
+{source-directory}/tests/test.reporters.builtin/templates.cpp:8: ERROR: CHECK( value == T{1} ) is NOT correct!
+  values: CHECK( 0 == 1 )
+
+===============================================================================
+[doctest] test cases: 2 | 0 passed | 2 failed |
+[doctest] assertions: 4 | 2 passed | 2 failed |
+[doctest] Status: FAILURE!

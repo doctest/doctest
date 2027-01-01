@@ -1,0 +1,14 @@
+[doctest] doctest version is "{version}"
+[doctest] run with "--help" for options
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/subcases.cpp:5:
+TEST CASE:  [subprocess][flat] Test case using flat subcases
+  #2
+
+{source-directory}/tests/test.reporters.builtin/subcases.cpp:11: ERROR: CHECK( false ) is NOT correct!
+  values: CHECK( false )
+
+===============================================================================
+[doctest] test cases: 1 | 0 passed | 1 failed |
+[doctest] assertions: 2 | 1 passed | 1 failed |
+[doctest] Status: FAILURE!

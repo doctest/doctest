@@ -1,0 +1,24 @@
+[doctest] doctest version is "{version}"
+[doctest] run with "--help" for options
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/subcases.cpp:15:
+TEST CASE:  [subprocess][nested] Test case using nested subcases
+  #1
+  #1.1
+
+{source-directory}/tests/test.reporters.builtin/subcases.cpp:18: SUCCESS: CHECK( true ) is correct!
+  values: CHECK( true )
+
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/subcases.cpp:15:
+TEST CASE:  [subprocess][nested] Test case using nested subcases
+  #1
+  #1.2
+
+{source-directory}/tests/test.reporters.builtin/subcases.cpp:22: ERROR: CHECK( false ) is NOT correct!
+  values: CHECK( false )
+
+===============================================================================
+[doctest] test cases: 1 | 0 passed | 1 failed |
+[doctest] assertions: 2 | 1 passed | 1 failed |
+[doctest] Status: FAILURE!

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="{binary}" errors="0" failures="1" tests="2" doctest_version="{version}">
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/subcases.cpp" name="[subprocess][bdd] Test case using BDD subcases/   Given: A pre-condition/    When: An action/    Then: A passing post-condition" status="run"/>
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/subcases.cpp" name="[subprocess][bdd] Test case using BDD subcases/   Given: A pre-condition/    When: An action/    Then: A failing post-condition" status="run">
+      <failure message="2 == 3" type="CHECK">
+{source-directory}/tests/test.reporters.builtin/subcases.cpp:39:
+CHECK( x == 3 ) is NOT correct!
+  values: CHECK( 2 == 3 )
+
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

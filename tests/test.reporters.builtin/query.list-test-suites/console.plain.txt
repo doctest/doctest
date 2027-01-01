@@ -1,0 +1,7 @@
+[doctest] listing all test suites
+===============================================================================
+[query] Test suite #1
+[query] Test suite #2
+===============================================================================
+[doctest] unskipped test cases passing the current filters: 6
+[doctest] test suites with unskipped test cases passing the current filters: 2

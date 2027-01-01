@@ -1,0 +1,29 @@
+[doctest] doctest version is "{version}"
+[doctest] run with "--help" for options
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:52:
+TEST SUITE: [subprocess][may_fail]
+TEST CASE:  Test case which must succeed
+
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:52: SUCCESS: CHECK( passes ) is correct!
+  values: CHECK( true )
+
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:52: ERROR: CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:53:
+TEST SUITE: [subprocess][may_fail]
+TEST CASE:  Test case which may fail
+
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:53: SUCCESS: CHECK( passes ) is correct!
+  values: CHECK( true )
+
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:53: ERROR: CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+Allowed to fail so marking it as not failed
+===============================================================================
+[doctest] test cases: 2 | 1 passed | 1 failed |
+[doctest] assertions: 4 | 2 passed | 2 failed |
+[doctest] Status: FAILURE!

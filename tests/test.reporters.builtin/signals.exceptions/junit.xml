@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="{binary}" errors="1" failures="0" tests="0" doctest_version="{version}">
+    <testcase classname="{source-directory}/tests/test.reporters.builtin/signals.cpp" name="[subprocess][exception] Exception" status="run">
+      <error message="exception">
+        exception
+      </error>
+    </testcase>
+  </testsuite>
+</testsuites>

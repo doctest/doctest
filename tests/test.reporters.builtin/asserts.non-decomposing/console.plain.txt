@@ -1,0 +1,29 @@
+[doctest] doctest version is "{version}"
+[doctest] run with "--help" for options
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:46:
+TEST SUITE: [subprocess][asserts][non-decomposing] Non-decomposing assertions
+TEST CASE:  [subprocess] Failing assertions
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:47: ERROR: CHECK_EQ( x, y ) is NOT correct!
+  values: CHECK_EQ( 1, 2 )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:48: ERROR: CHECK_NE( x, x ) is NOT correct!
+  values: CHECK_NE( 1, 1 )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:49: ERROR: CHECK_LT( y, x ) is NOT correct!
+  values: CHECK_LT( 2, 1 )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:50: ERROR: CHECK_LE( z, x ) is NOT correct!
+  values: CHECK_LE( 3, 1 )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:51: ERROR: CHECK_GT( x, y ) is NOT correct!
+  values: CHECK_GT( 1, 2 )
+
+{source-directory}/tests/test.reporters.builtin/asserts.cpp:52: ERROR: CHECK_GE( x, y ) is NOT correct!
+  values: CHECK_GE( 1, 2 )
+
+===============================================================================
+[doctest] test cases:  2 | 1 passed | 1 failed |
+[doctest] assertions: 12 | 6 passed | 6 failed |
+[doctest] Status: FAILURE!

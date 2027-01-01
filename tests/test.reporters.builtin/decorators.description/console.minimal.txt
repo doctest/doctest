@@ -1,0 +1,22 @@
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:18:
+DESCRIPTION: Test suite description
+TEST SUITE: [subprocess][description]
+TEST CASE:  Undecorated test case
+
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:18: ERROR: CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+===============================================================================
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:19:
+DESCRIPTION: Test case description
+TEST SUITE: [subprocess][description]
+TEST CASE:  Decorated test case
+
+{source-directory}/tests/test.reporters.builtin/decorators.cpp:19: ERROR: CHECK( passes ) is NOT correct!
+  values: CHECK( false )
+
+===============================================================================
+[doctest] test cases: 2 | 0 passed | 2 failed |
+[doctest] assertions: 4 | 2 passed | 2 failed |
+[doctest] Status: FAILURE!
