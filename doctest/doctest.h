@@ -8877,7 +8877,7 @@ bool TraversalState::advance() {
     return false;
 }
 
-size_t SubcaseSignatureHash::operator()(const SubcaseSignature &signature) const noexcept {
+DOCTEST_NO_SANITIZE_INTEGER size_t SubcaseSignatureHash::operator()(const SubcaseSignature &signature) const noexcept {
     size_t hash = 2166136261u;
     const char *name = signature.m_name.c_str();
     const size_t nameSize = signature.m_name.size();
