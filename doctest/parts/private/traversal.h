@@ -3,6 +3,7 @@
 
 #include "doctest/parts/public/subcase.h"
 
+#include <unordered_map>
 #include <vector>
 
 DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
@@ -12,11 +13,15 @@ DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
 namespace doctest {
 namespace detail {
 
+struct SubcaseSignatureHash {
+    size_t operator()(const SubcaseSignature &signature) const noexcept;
+};
+
 struct DecisionPoint {
     // Number of branches available at this depth for the current traversal path.
     size_t branch_count = 0;
-    // Encountered sibling subcases in source order for subcase decision points.
-    std::vector<SubcaseSignature> subcases;
+    // Maps encountered sibling subcases to their first-seen source order index.
+    std::unordered_map<SubcaseSignature, size_t, SubcaseSignatureHash> subcaseIndices;
 };
 
 class TraversalState {

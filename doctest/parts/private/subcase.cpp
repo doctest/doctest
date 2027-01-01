@@ -10,14 +10,18 @@ DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
 namespace doctest {
 
 bool SubcaseSignature::operator==(const SubcaseSignature &other) const {
-    return m_line == other.m_line && std::strcmp(m_file, other.m_file) == 0 && m_name == other.m_name;
+    return m_line == other.m_line && m_name == other.m_name &&
+           (m_file == other.m_file || std::strcmp(m_file, other.m_file) == 0);
 }
 
 bool SubcaseSignature::operator<(const SubcaseSignature &other) const {
     if (m_line != other.m_line)
         return m_line < other.m_line;
-    if (std::strcmp(m_file, other.m_file) != 0)
-        return std::strcmp(m_file, other.m_file) < 0;
+    if (m_file != other.m_file) {
+        const int cmp = std::strcmp(m_file, other.m_file);
+        if (cmp != 0)
+            return cmp < 0;
+    }
     return m_name.compare(other.m_name) < 0;
 }
 

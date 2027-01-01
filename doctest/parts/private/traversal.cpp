@@ -52,20 +52,32 @@ bool TraversalState::advance() {
     return false;
 }
 
+size_t SubcaseSignatureHash::operator()(const SubcaseSignature &signature) const noexcept {
+    size_t hash = 2166136261u;
+    const char *name = signature.m_name.c_str();
+    const size_t nameSize = signature.m_name.size();
+    for (size_t i = 0; i < nameSize; ++i) {
+        hash ^= static_cast<unsigned char>(name[i]);
+        hash *= 16777619u;
+    }
+    hash ^= 0xffu;
+    hash *= 16777619u;
+    if (signature.m_file != nullptr) {
+        for (const char *p = signature.m_file; *p != '\0'; ++p) {
+            hash ^= static_cast<unsigned char>(*p);
+            hash *= 16777619u;
+        }
+    }
+    hash ^= static_cast<size_t>(signature.m_line) + 0x9e3779b9u + (hash << 6) + (hash >> 2);
+    return hash;
+}
+
 bool TraversalState::tryEnterSubcase(const SubcaseSignature &signature) {
     DecisionPoint &point = ensureDecisionPointAtCurrentDepth();
-    std::vector<SubcaseSignature> &subcases = point.subcases;
-    size_t siblingIndex = 0;
-
-    for (; siblingIndex < subcases.size(); ++siblingIndex) {
-        if (subcases[siblingIndex] == signature)
-            break;
-    }
-
-    if (siblingIndex == subcases.size())
-        subcases.push_back(signature);
-
-    point.branch_count = subcases.size();
+    const auto inserted = point.subcaseIndices.emplace(signature, point.branch_count);
+    const size_t siblingIndex = inserted.first->second;
+    if (inserted.second)
+        ++point.branch_count;
 
     if (siblingIndex != m_decisionPath[m_decisionDepth])
         return false;
