@@ -8878,6 +8878,8 @@ bool TraversalState::advance() {
 }
 
 DOCTEST_NO_SANITIZE_INTEGER size_t SubcaseSignatureHash::operator()(const SubcaseSignature &signature) const noexcept {
+    // 32-bit FNV-1a over name and file, separated by 0xff so boundary shifts
+    // like ("a", "bc") vs ("ab", "c") do not collide.
     size_t hash = 2166136261u;
     const char *name = signature.m_name.c_str();
     const size_t nameSize = signature.m_name.size();
@@ -8893,6 +8895,8 @@ DOCTEST_NO_SANITIZE_INTEGER size_t SubcaseSignatureHash::operator()(const Subcas
             hash *= 16777619u;
         }
     }
+    // Mix in the line number using Boost's hash_combine formula
+    // (0x9e3779b9 is the 32-bit golden ratio constant).
     hash ^= static_cast<size_t>(signature.m_line) + 0x9e3779b9u + (hash << 6) + (hash >> 2);
     return hash;
 }
