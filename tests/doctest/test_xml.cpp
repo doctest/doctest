@@ -252,6 +252,7 @@ TEST_CASE("Escaping special characters") {
         CHECK(escape("\xC0\xAF")         == R"(\xC0\xAF)");
         CHECK(escape("\xE0\x80\xAF")     == R"(\xE0\x80\xAF)");
         CHECK(escape("\xF0\x80\x80\xAF") == R"(\xF0\x80\x80\xAF)");
+        CHECK(escape("\xF0\x80\xA0\x80") == R"(\xF0\x80\xA0\x80)");
         // clang-format on
 
         // A 4-byte UTF-8 sequence can represent up to (3+6+6+6 = 21) bits of data,
