@@ -6751,22 +6751,22 @@ String toString(const Approx &in) {
     return "Approx( " + doctest::toString(in.m_value) + " )";
 }
 
-namespace {
+namespace detail {
 template <typename F>
 F defaultBasicApproxEpsilon();
 
 template <>
-float defaultBasicApproxEpsilon<float>() {
+inline float defaultBasicApproxEpsilon<float>() {
     return std::numeric_limits<float>::epsilon() * 100.0f;
 }
 
 template <>
-double defaultBasicApproxEpsilon<double>() {
+inline double defaultBasicApproxEpsilon<double>() {
     return static_cast<double>(std::numeric_limits<float>::epsilon()) * 100.0;
 }
 
 template <>
-long double defaultBasicApproxEpsilon<long double>() {
+inline long double defaultBasicApproxEpsilon<long double>() {
     return static_cast<long double>(std::numeric_limits<float>::epsilon()) * 100.0L;
 }
 
@@ -6774,11 +6774,11 @@ template <typename F>
 String basicApproxToString(const BasicApprox<F> &in) {
     return "Approx( " + doctest::toString(in.m_value) + " )";
 }
-} // namespace
+} // namespace detail
 
 template <typename F>
 BasicApprox<F>::BasicApprox(F value)
-    : m_epsilon(defaultBasicApproxEpsilon<F>()), m_scale(F{1}), m_value(value) {}
+    : m_epsilon(detail::defaultBasicApproxEpsilon<F>()), m_scale(F{1}), m_value(value) {}
 
 template <typename F>
 BasicApprox<F> BasicApprox<F>::operator()(F value) const {
@@ -6811,15 +6811,15 @@ template struct DOCTEST_INTERFACE_DEF BasicApprox<double>;
 template struct DOCTEST_INTERFACE_DEF BasicApprox<long double>;
 
 String toString(const BasicApprox<float> &in) {
-    return basicApproxToString(in);
+    return detail::basicApproxToString(in);
 }
 
 String toString(const BasicApprox<double> &in) {
-    return basicApproxToString(in);
+    return detail::basicApproxToString(in);
 }
 
 String toString(const BasicApprox<long double> &in) {
-    return basicApproxToString(in);
+    return detail::basicApproxToString(in);
 }
 
 } // namespace doctest
