@@ -42,6 +42,11 @@ TEST_SUITE("Comparing a single string to a glob") {
             CHECK(glob("tess") == 0);
             CHECK(glob("test!") == 0);
         }
+
+        SUBCASE("Case-insensitive non-ASCII bytes") {
+            CHECK(wildcmp("\xD0\xBF\xD1\x80\xD0\xB8\xD0\xB2\xD0\xB5\xD1\x82", "\xD0\xBF*", false) == 1);
+            CHECK(wildcmp("\xD0\xBF\xD1\x80\xD0\xB8\xD0\xB2\xD0\xB5\xD1\x82", "\xD1\x80*", false) == 0);
+        }
     }
 
     TEST_CASE("Single-char wildcard") {
