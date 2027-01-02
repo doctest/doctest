@@ -70,7 +70,7 @@ using uchar = unsigned char;
 
             case '>':
                 // See: https://www.w3.org/TR/xml/#syntax
-                if (idx > 2 && m_str[idx - 1] == ']' && m_str[idx - 2] == ']')
+                if (idx >= 2 && m_str[idx - 1] == ']' && m_str[idx - 2] == ']')
                     os << "&gt;";
                 else
                     os << c;

@@ -205,6 +205,8 @@ TEST_CASE("Escaping special characters") {
         CHECK(escape("<tag>") == "&lt;tag>");
 
         CHECK(escape("<![CDATA[ ... ]]>") == "&lt;![CDATA[ ... ]]&gt;");
+        CHECK(escape("]]>") == "]]&gt;");
+        CHECK(escape("]]>boom") == "]]&gt;boom");
     }
 
     SUBCASE("Ampersands (used in XML escapes)") {
