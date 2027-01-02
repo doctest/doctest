@@ -5,6 +5,7 @@
 #include <ostream>
 
 using doctest::SubcaseSignature;
+using doctest::detail::SubcaseSignatureHash;
 using doctest::detail::TraversalState;
 
 namespace {
@@ -112,6 +113,36 @@ TEST_CASE("TraversalState advance ignores deeper stale decisions when rerun exit
     // There is no decision point at depth 1 on this replay, so advance() must not
     // advance using stale metadata from the earlier run.
     CHECK_FALSE(traversal.advance());
+}
+
+TEST_CASE("SubcaseSignatureHash matches equal signatures and mixes fields") {
+    const SubcaseSignatureHash hasher;
+    char fileA[] = "file_a.cpp";
+    char fileACopy[] = "file_a.cpp";
+    char fileB[] = "file_b.cpp";
+
+    const SubcaseSignature base{"sub", fileA, 10};
+    const SubcaseSignature equalCopy{"sub", fileACopy, 10};
+    const SubcaseSignature diffName{"other", fileA, 10};
+    const SubcaseSignature diffFile{"sub", fileB, 10};
+    const SubcaseSignature diffLine{"sub", fileA, 11};
+
+    CHECK(base == equalCopy);
+    CHECK(hasher(base) == hasher(equalCopy));
+    CHECK(hasher(base) != hasher(diffName));
+    CHECK(hasher(base) != hasher(diffFile));
+    CHECK(hasher(base) != hasher(diffLine));
+
+    const SubcaseSignature splitA{"a", "bc", 1};
+    const SubcaseSignature splitB{"ab", "c", 1};
+    CHECK(hasher(splitA) != hasher(splitB));
+
+    const SubcaseSignature nullFileA{"sub", nullptr, 10};
+    const SubcaseSignature nullFileB{"sub", nullptr, 11};
+    const SubcaseSignature nullFileC{"other", nullptr, 10};
+    CHECK(hasher(nullFileA) != hasher(nullFileB));
+    CHECK(hasher(nullFileA) != hasher(nullFileC));
+    CHECK(hasher(nullFileA) != hasher(base));
 }
 
 } // namespace

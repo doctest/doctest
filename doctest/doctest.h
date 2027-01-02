@@ -4108,6 +4108,7 @@ DOCTEST_SUPPRESS_PRIVATE_WARNINGS_POP
 #define DOCTEST_PARTS_PRIVATE_TRAVERSAL
 
 
+#include <unordered_map>
 #include <vector>
 
 DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
@@ -4117,11 +4118,15 @@ DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
 namespace doctest {
 namespace detail {
 
+struct SubcaseSignatureHash {
+    size_t operator()(const SubcaseSignature &signature) const noexcept;
+};
+
 struct DecisionPoint {
     // Number of branches available at this depth for the current traversal path.
     size_t branch_count = 0;
-    // Encountered sibling subcases in source order for subcase decision points.
-    std::vector<SubcaseSignature> subcases;
+    // Maps encountered sibling subcases to their first-seen source order index.
+    std::unordered_map<SubcaseSignature, size_t, SubcaseSignatureHash> subcaseIndices;
 };
 
 class TraversalState {
@@ -8578,14 +8583,18 @@ DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
 namespace doctest {
 
 bool SubcaseSignature::operator==(const SubcaseSignature &other) const {
-    return m_line == other.m_line && std::strcmp(m_file, other.m_file) == 0 && m_name == other.m_name;
+    return m_line == other.m_line && m_name == other.m_name &&
+           (m_file == other.m_file || std::strcmp(m_file, other.m_file) == 0);
 }
 
 bool SubcaseSignature::operator<(const SubcaseSignature &other) const {
     if (m_line != other.m_line)
         return m_line < other.m_line;
-    if (std::strcmp(m_file, other.m_file) != 0)
-        return std::strcmp(m_file, other.m_file) < 0;
+    if (m_file != other.m_file) {
+        const int cmp = std::strcmp(m_file, other.m_file);
+        if (cmp != 0)
+            return cmp < 0;
+    }
     return m_name.compare(other.m_name) < 0;
 }
 
@@ -8877,20 +8886,36 @@ bool TraversalState::advance() {
     return false;
 }
 
+DOCTEST_NO_SANITIZE_INTEGER size_t SubcaseSignatureHash::operator()(const SubcaseSignature &signature) const noexcept {
+    // 32-bit FNV-1a over name and file, separated by 0xff so boundary shifts
+    // like ("a", "bc") vs ("ab", "c") do not collide.
+    size_t hash = 2166136261u;
+    const char *name = signature.m_name.c_str();
+    const size_t nameSize = signature.m_name.size();
+    for (size_t i = 0; i < nameSize; ++i) {
+        hash ^= static_cast<unsigned char>(name[i]);
+        hash *= 16777619u;
+    }
+    hash ^= 0xffu;
+    hash *= 16777619u;
+    if (signature.m_file != nullptr) {
+        for (const char *p = signature.m_file; *p != '\0'; ++p) {
+            hash ^= static_cast<unsigned char>(*p);
+            hash *= 16777619u;
+        }
+    }
+    // Mix in the line number using Boost's hash_combine formula
+    // (0x9e3779b9 is the 32-bit golden ratio constant).
+    hash ^= static_cast<size_t>(signature.m_line) + 0x9e3779b9u + (hash << 6) + (hash >> 2);
+    return hash;
+}
+
 bool TraversalState::tryEnterSubcase(const SubcaseSignature &signature) {
     DecisionPoint &point = ensureDecisionPointAtCurrentDepth();
-    std::vector<SubcaseSignature> &subcases = point.subcases;
-    size_t siblingIndex = 0;
-
-    for (; siblingIndex < subcases.size(); ++siblingIndex) {
-        if (subcases[siblingIndex] == signature)
-            break;
-    }
-
-    if (siblingIndex == subcases.size())
-        subcases.push_back(signature);
-
-    point.branch_count = subcases.size();
+    const auto inserted = point.subcaseIndices.emplace(signature, point.branch_count);
+    const size_t siblingIndex = inserted.first->second;
+    if (inserted.second)
+        ++point.branch_count;
 
     if (siblingIndex != m_decisionPath[m_decisionDepth])
         return false;
