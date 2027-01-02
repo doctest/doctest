@@ -18,12 +18,18 @@ function(doctest_add_unit_test)
     endif()
     string(MAKE_C_IDENTIFIER "${ARG_TEST_NAME}" EXE_NAME)
 
-    if(DEFINED ARG_IF AND NOT ARG_IF)
-        return()
+    if(DEFINED ARG_IF)
+        separate_arguments(COND_TOKENS NATIVE_COMMAND "${ARG_IF}")
+        if(NOT (${COND_TOKENS}))
+            return()
+        endif()
     endif()
 
-    if(DEFINED ARG_EXCEPT AND ARG_EXCEPT)
-        return()
+    if(DEFINED ARG_EXCEPT)
+        separate_arguments(EXCEPT_TOKENS NATIVE_COMMAND "${ARG_EXCEPT}")
+        if(${EXCEPT_TOKENS})
+            return()
+        endif()
     endif()
 
     add_executable(${EXE_NAME} ${ARG_SOURCES})
@@ -90,6 +96,13 @@ if(CMAKE_CXX_FLAGS MATCHES "DOCTEST_CONFIG_NO_EXCEPTIONS_BUT_WITH_ALL_ASSERTS")
     set(FNOEXCEPT ON)
 endif()
 
+set(TSAN OFF)
+if(CMAKE_CXX_FLAGS MATCHES "-fsanitize=thread")
+    SET(TSAN ON)
+endif()
+
+set(FNOEXCEPT_OR_TSAN ${FNOEXCEPT} OR ${TSAN})
+
 doctest_add_unit_test(WITH_MAIN SOURCE doctest/assert/test_expression.cpp)
 doctest_add_unit_test(WITH_MAIN SOURCE doctest/assert/test_message.cpp)
 doctest_add_unit_test(WITH_MAIN SOURCE doctest/assert/test_type.cpp)
@@ -132,6 +145,7 @@ doctest_add_unit_test(WITH_MAIN SOURCE regression/test.915.cpp)
 doctest_add_unit_test(WITH_MAIN SOURCE regression/test.1045.cpp EXCEPT ${FNOEXCEPT})
 doctest_add_unit_test(WITH_MAIN SOURCE regression/test.1165.cpp EXCEPT ${FNOEXCEPT})
 doctest_add_unit_test(WITH_MAIN SOURCE regression/test.1171.cpp)
+doctest_add_unit_test(          SOURCE regression/test.1217.cpp EXCEPT [[ FNOEXCEPT OR CMAKE_CXX_FLAGS MATCHES "fsanitize=thread" ]])
 
 set_tests_properties(
     regression/test.782.cpp
