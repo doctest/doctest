@@ -85,6 +85,77 @@ String toString(const Approx &in) {
     return "Approx( " + doctest::toString(in.m_value) + " )";
 }
 
+namespace detail {
+template <typename F>
+F defaultBasicApproxEpsilon();
+
+template <>
+inline float defaultBasicApproxEpsilon<float>() {
+    return std::numeric_limits<float>::epsilon() * 100.0f;
+}
+
+template <>
+inline double defaultBasicApproxEpsilon<double>() {
+    return static_cast<double>(std::numeric_limits<float>::epsilon()) * 100.0;
+}
+
+template <>
+inline long double defaultBasicApproxEpsilon<long double>() {
+    return static_cast<long double>(std::numeric_limits<float>::epsilon()) * 100.0L;
+}
+
+template <typename F>
+String basicApproxToString(const BasicApprox<F> &in) {
+    return "Approx( " + doctest::toString(in.m_value) + " )";
+}
+} // namespace detail
+
+template <typename F>
+BasicApprox<F>::BasicApprox(F value)
+    : m_epsilon(detail::defaultBasicApproxEpsilon<F>()), m_scale(F{1}), m_value(value) {}
+
+template <typename F>
+BasicApprox<F> BasicApprox<F>::operator()(F value) const {
+    BasicApprox<F> approx(value);
+    approx.epsilon(m_epsilon);
+    approx.scale(m_scale);
+    return approx;
+}
+
+template <typename F>
+BasicApprox<F> &BasicApprox<F>::epsilon(F newEpsilon) {
+    m_epsilon = newEpsilon;
+    return *this;
+}
+
+template <typename F>
+BasicApprox<F> &BasicApprox<F>::scale(F newScale) {
+    m_scale = newScale;
+    return *this;
+}
+
+template <typename F>
+bool BasicApprox<F>::equals(F lhs) const {
+    // Thanks to Richard Harris for his help refining this formula
+    return std::fabs(lhs - m_value) < m_epsilon * (m_scale + std::fmax(std::fabs(lhs), std::fabs(m_value)));
+}
+
+template struct DOCTEST_INTERFACE_DEF BasicApprox<float>;
+template struct DOCTEST_INTERFACE_DEF BasicApprox<double>;
+template struct DOCTEST_INTERFACE_DEF BasicApprox<long double>;
+
+String toString(const BasicApprox<float> &in) {
+    return detail::basicApproxToString(in);
+}
+
+String toString(const BasicApprox<double> &in) {
+    return detail::basicApproxToString(in);
+}
+
+String toString(const BasicApprox<long double> &in) {
+    return detail::basicApproxToString(in);
+}
+
 } // namespace doctest
 
 DOCTEST_SUPPRESS_PRIVATE_WARNINGS_POP
