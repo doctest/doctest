@@ -6501,7 +6501,10 @@ int wildcmp(const char *str, const char *wild, bool caseSensitive) {
     const char *mp = wild;
 
     while ((*str) && (*wild != '*')) {
-        if ((caseSensitive ? (*wild != *str) : (std::tolower(static_cast<unsigned char>(*wild)) != std::tolower(static_cast<unsigned char>(*str)))) && (*wild != '?')) {
+        if ((caseSensitive ? (*wild != *str)
+                           : (std::tolower(static_cast<unsigned char>(*wild)) !=
+                              std::tolower(static_cast<unsigned char>(*str)))) &&
+            (*wild != '?')) {
             return 0;
         }
         wild++;
@@ -6515,7 +6518,12 @@ int wildcmp(const char *str, const char *wild, bool caseSensitive) {
             }
             mp = wild;
             cp = str + 1;
-        } else if ((caseSensitive ? (*wild == *str) : (std::tolower(static_cast<unsigned char>(*wild)) == std::tolower(static_cast<unsigned char>(*str)))) || (*wild == '?')) {
+        } else if (
+            (caseSensitive ? (*wild == *str)
+                           : (std::tolower(static_cast<unsigned char>(*wild)) ==
+                              std::tolower(static_cast<unsigned char>(*str)))) ||
+            (*wild == '?')
+        ) {
             wild++;
             str++;
         } else {
