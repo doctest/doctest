@@ -1411,6 +1411,103 @@ struct DOCTEST_INTERFACE Approx {
 
 DOCTEST_INTERFACE String toString(const Approx &in);
 
+template <typename F>
+struct DOCTEST_INTERFACE_DECL BasicApprox {
+#ifdef DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS
+    static_assert(
+        std::is_same<F, float>::value || std::is_same<F, double>::value || std::is_same<F, long double>::value,
+        "BasicApprox requires float, double, or long double"
+    );
+#endif // DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS
+
+    BasicApprox(F value);
+
+    BasicApprox operator()(F value) const;
+
+#ifdef DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS
+    template <typename T>
+    explicit BasicApprox(
+        const T &value,
+        typename detail::types::enable_if<std::is_constructible<F, T>::value>::type * = static_cast<T *>(nullptr)
+    ) {
+        *this = BasicApprox(static_cast<F>(value));
+    }
+#endif // DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS
+
+    BasicApprox &epsilon(F newEpsilon);
+
+#ifdef DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS
+    template <typename T>
+    typename std::enable_if<std::is_constructible<F, T>::value, BasicApprox &>::type epsilon(const T &newEpsilon) {
+        m_epsilon = static_cast<F>(newEpsilon);
+        return *this;
+    }
+#endif // DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS
+
+    BasicApprox &scale(F newScale);
+
+#ifdef DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS
+    template <typename T>
+    typename std::enable_if<std::is_constructible<F, T>::value, BasicApprox &>::type scale(const T &newScale) {
+        m_scale = static_cast<F>(newScale);
+        return *this;
+    }
+#endif // DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS
+
+    bool equals(F lhs) const;
+
+    // clang-format off
+    friend bool operator==(F lhs, const BasicApprox &rhs) { return rhs.equals(lhs); }
+    friend bool operator==(const BasicApprox &lhs, F rhs) { return lhs.equals(rhs); }
+    friend bool operator!=(F lhs, const BasicApprox &rhs) { return !rhs.equals(lhs); }
+    friend bool operator!=(const BasicApprox &lhs, F rhs) { return !lhs.equals(rhs); }
+    friend bool operator<=(F lhs, const BasicApprox &rhs) { return lhs < rhs.m_value || rhs.equals(lhs); }
+    friend bool operator<=(const BasicApprox &lhs, F rhs) { return lhs.m_value < rhs || lhs.equals(rhs); }
+    friend bool operator>=(F lhs, const BasicApprox &rhs) { return lhs > rhs.m_value || rhs.equals(lhs); }
+    friend bool operator>=(const BasicApprox &lhs, F rhs) { return lhs.m_value > rhs || lhs.equals(rhs); }
+    friend bool operator< (F lhs, const BasicApprox &rhs) { return lhs < rhs.m_value && !rhs.equals(lhs); }
+    friend bool operator< (const BasicApprox &lhs, F rhs) { return lhs.m_value < rhs && !lhs.equals(rhs); }
+    friend bool operator> (F lhs, const BasicApprox &rhs) { return lhs > rhs.m_value && !rhs.equals(lhs); }
+    friend bool operator> (const BasicApprox &lhs, F rhs) { return lhs.m_value > rhs && !lhs.equals(rhs); }
+    // clang-format on
+
+#ifdef DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS
+#define DOCTEST_BASIC_APPROX_PREFIX                                                                                    \
+    template <typename T>                                                                                              \
+    friend typename std::enable_if<std::is_constructible<F, T>::value, bool>::type
+
+    // clang-format off
+    DOCTEST_BASIC_APPROX_PREFIX operator==(const T &lhs, const BasicApprox &rhs) { return rhs.equals(static_cast<F>(lhs)); }
+    DOCTEST_BASIC_APPROX_PREFIX operator==(const BasicApprox &lhs, const T &rhs) { return lhs.equals(static_cast<F>(rhs)); }
+    DOCTEST_BASIC_APPROX_PREFIX operator!=(const T &lhs, const BasicApprox &rhs) { return !rhs.equals(static_cast<F>(lhs)); }
+    DOCTEST_BASIC_APPROX_PREFIX operator!=(const BasicApprox &lhs, const T &rhs) { return !lhs.equals(static_cast<F>(rhs)); }
+    DOCTEST_BASIC_APPROX_PREFIX operator<=(const T &lhs, const BasicApprox &rhs) { return static_cast<F>(lhs) < rhs.m_value || rhs.equals(static_cast<F>(lhs)); }
+    DOCTEST_BASIC_APPROX_PREFIX operator<=(const BasicApprox &lhs, const T &rhs) { return lhs.m_value < static_cast<F>(rhs) || lhs.equals(static_cast<F>(rhs)); }
+    DOCTEST_BASIC_APPROX_PREFIX operator>=(const T &lhs, const BasicApprox &rhs) { return static_cast<F>(lhs) > rhs.m_value || rhs.equals(static_cast<F>(lhs)); }
+    DOCTEST_BASIC_APPROX_PREFIX operator>=(const BasicApprox &lhs, const T &rhs) { return lhs.m_value > static_cast<F>(rhs) || lhs.equals(static_cast<F>(rhs)); }
+    DOCTEST_BASIC_APPROX_PREFIX operator< (const T &lhs, const BasicApprox &rhs) { return static_cast<F>(lhs) < rhs.m_value && !rhs.equals(static_cast<F>(lhs)); }
+    DOCTEST_BASIC_APPROX_PREFIX operator< (const BasicApprox &lhs, const T &rhs) { return lhs.m_value < static_cast<F>(rhs) && !lhs.equals(static_cast<F>(rhs)); }
+    DOCTEST_BASIC_APPROX_PREFIX operator> (const T &lhs, const BasicApprox &rhs) { return static_cast<F>(lhs) > rhs.m_value && !rhs.equals(static_cast<F>(lhs)); }
+    DOCTEST_BASIC_APPROX_PREFIX operator> (const BasicApprox &lhs, const T &rhs) { return lhs.m_value > static_cast<F>(rhs) && !lhs.equals(static_cast<F>(rhs)); }
+    // clang-format on
+#undef DOCTEST_BASIC_APPROX_PREFIX
+#endif // DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS
+
+    F m_epsilon;
+    F m_scale;
+    F m_value;
+};
+
+#ifndef __MINGW32__
+extern template struct DOCTEST_INTERFACE_DECL BasicApprox<float>;
+extern template struct DOCTEST_INTERFACE_DECL BasicApprox<double>;
+extern template struct DOCTEST_INTERFACE_DECL BasicApprox<long double>;
+#endif
+
+DOCTEST_INTERFACE String toString(const BasicApprox<float> &in);
+DOCTEST_INTERFACE String toString(const BasicApprox<double> &in);
+DOCTEST_INTERFACE String toString(const BasicApprox<long double> &in);
+
 } // namespace doctest
 
 DOCTEST_SUPPRESS_PUBLIC_WARNINGS_POP
@@ -6652,6 +6749,77 @@ bool operator>(const Approx &lhs, double rhs) {
 
 String toString(const Approx &in) {
     return "Approx( " + doctest::toString(in.m_value) + " )";
+}
+
+namespace {
+template <typename F>
+F defaultBasicApproxEpsilon();
+
+template <>
+float defaultBasicApproxEpsilon<float>() {
+    return std::numeric_limits<float>::epsilon() * 100.0f;
+}
+
+template <>
+double defaultBasicApproxEpsilon<double>() {
+    return static_cast<double>(std::numeric_limits<float>::epsilon()) * 100.0;
+}
+
+template <>
+long double defaultBasicApproxEpsilon<long double>() {
+    return static_cast<long double>(std::numeric_limits<float>::epsilon()) * 100.0L;
+}
+
+template <typename F>
+String basicApproxToString(const BasicApprox<F> &in) {
+    return "Approx( " + doctest::toString(in.m_value) + " )";
+}
+} // namespace
+
+template <typename F>
+BasicApprox<F>::BasicApprox(F value)
+    : m_epsilon(defaultBasicApproxEpsilon<F>()), m_scale(F{1}), m_value(value) {}
+
+template <typename F>
+BasicApprox<F> BasicApprox<F>::operator()(F value) const {
+    BasicApprox<F> approx(value);
+    approx.epsilon(m_epsilon);
+    approx.scale(m_scale);
+    return approx;
+}
+
+template <typename F>
+BasicApprox<F> &BasicApprox<F>::epsilon(F newEpsilon) {
+    m_epsilon = newEpsilon;
+    return *this;
+}
+
+template <typename F>
+BasicApprox<F> &BasicApprox<F>::scale(F newScale) {
+    m_scale = newScale;
+    return *this;
+}
+
+template <typename F>
+bool BasicApprox<F>::equals(F lhs) const {
+    // Thanks to Richard Harris for his help refining this formula
+    return std::fabs(lhs - m_value) < m_epsilon * (m_scale + std::fmax(std::fabs(lhs), std::fabs(m_value)));
+}
+
+template struct DOCTEST_INTERFACE_DEF BasicApprox<float>;
+template struct DOCTEST_INTERFACE_DEF BasicApprox<double>;
+template struct DOCTEST_INTERFACE_DEF BasicApprox<long double>;
+
+String toString(const BasicApprox<float> &in) {
+    return basicApproxToString(in);
+}
+
+String toString(const BasicApprox<double> &in) {
+    return basicApproxToString(in);
+}
+
+String toString(const BasicApprox<long double> &in) {
+    return basicApproxToString(in);
 }
 
 } // namespace doctest

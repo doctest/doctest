@@ -332,3 +332,66 @@ TEST_CASE("Stringification") {
         CHECK(doctest::toString(Approx(0).epsilon(1).scale(2)) == "Approx( 0 )");
     }
 }
+
+TEST_CASE_TEMPLATE("BasicApprox precision and interface", F, float, double, long double) {
+    using doctest::BasicApprox;
+
+    static_assert(std::is_same<decltype(BasicApprox<F>(F{1}).m_value), F>::value, "m_value must have type F");
+    static_assert(std::is_same<decltype(BasicApprox<F>(F{1}).m_epsilon), F>::value, "m_epsilon must have type F");
+    static_assert(std::is_same<decltype(BasicApprox<F>(F{1}).m_scale), F>::value, "m_scale must have type F");
+
+    const F eps = std::numeric_limits<F>::epsilon();
+    const F a = F{1};
+    const F b = F{1} + F{10} * eps;
+
+    CHECK(a != BasicApprox<F>(b).epsilon(eps));
+    CHECK(a == BasicApprox<F>(b).epsilon(eps * F{10}));
+
+    const auto m = BasicApprox<F>(F{5}).epsilon(F{1} / F{100}).scale(F{2});
+    const auto c = m(F{7});
+    CHECK(c == F{7});
+    CHECK(c != F{6});
+    CHECK(c > F{6});
+    CHECK(c < F{8});
+    CHECK(c >= F{7});
+    CHECK(c <= F{7});
+
+    CHECK(F{5} == m);
+    CHECK(F{6} != m);
+    CHECK(F{6} > m);
+    CHECK(F{4} < m);
+    CHECK(F{5} >= m);
+    CHECK(F{5} <= m);
+
+    // Cross-type comparisons convert to F.
+    CHECK(5 == m);
+    CHECK(m == 5);
+    CHECK(6 != m);
+    CHECK(m != 6);
+
+    CHECK(doctest::toString(BasicApprox<F>(F{3} / F{2})) == "Approx( 1.5 )");
+
+    const F inf = std::numeric_limits<F>::infinity();
+    const F nan = std::numeric_limits<F>::quiet_NaN();
+    CHECK_FALSE(inf == BasicApprox<F>(inf));
+    CHECK_FALSE(nan == BasicApprox<F>(nan));
+}
+
+TEST_CASE("BasicApprox preserves type-specific precision") {
+    using doctest::BasicApprox;
+
+    const float feps = std::numeric_limits<float>::epsilon();
+    const double deps = std::numeric_limits<double>::epsilon();
+
+    // A delta of 10 * double epsilon vanishes in float but is preserved in double.
+    const double a = 1.0;
+    const double b = 1.0 + 10.0 * deps;
+    CHECK(a != BasicApprox<double>(b).epsilon(deps));
+    CHECK(static_cast<float>(a) == BasicApprox<float>(static_cast<float>(b)).epsilon(feps));
+
+    // Also verifies #735's long double comparison shape compiles and passes.
+    const long double leps = std::numeric_limits<long double>::epsilon();
+    const long double la = 1.0L;
+    const long double lb = 1.0L + 10.0L * leps;
+    CHECK(la != BasicApprox<long double>(lb).epsilon(leps));
+}
